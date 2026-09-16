@@ -100,42 +100,72 @@ export const ActivitiesPage = () => {
 
   return (
     <div className="space-y-6 pb-20 md:pb-12">
-      {/* Header */}
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-bold font-heading text-white flex items-center gap-2">
-          <Camera className="w-7 h-7 text-amber-400" />
+      {/* Header Banner */}
+      <div className="p-6 rounded-3xl bg-gradient-to-r from-[#ECFDF5] to-[#D1FAE5] border border-[#A7F3D0] shadow-xs">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#059669] border border-[#6EE7B7]">
+            <Camera className="w-3.5 h-3.5 text-[#059669]" />
+            Verifiable Planetary Impact
+          </span>
+        </div>
+        <h1 className="text-2xl sm:text-3xl font-bold font-heading text-[#16352A] flex items-center gap-2.5">
           Real-World Action Verification
         </h1>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs sm:text-sm text-[#527064] mt-1 max-w-2xl">
           Bridge theory and practical impact. Submit verifiable photographic or documented proof of sustainability actions in your community.
         </p>
       </div>
 
+      {/* 6-Step Visual Workflow */}
+      <div className="bg-white rounded-3xl p-5 border border-[#DCE9E1] shadow-xs">
+        <h3 className="text-xs font-bold uppercase tracking-wider text-[#527064] mb-3">
+          Verification Lifecycle (6 Steps)
+        </h3>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center text-xs">
+          {[
+            { step: '1', title: 'Choose Action', desc: 'Select environmental topic' },
+            { step: '2', title: 'Describe', desc: 'Detail direct outcome' },
+            { step: '3', title: 'Upload Proof', desc: 'Add photo or doc' },
+            { step: '4', title: 'Submit', desc: 'Send to review pool' },
+            { step: '5', title: 'Teacher Review', desc: 'Faculty evaluates evidence' },
+            { step: '6', title: 'Twin Updated', desc: '+25 Pts & score boost' },
+          ].map((item, idx) => (
+            <div key={idx} className="p-3 rounded-2xl bg-[#F5F9F6] border border-[#DCE9E1] flex flex-col items-center">
+              <span className="w-6 h-6 rounded-full bg-[#059669] text-white font-bold text-xs flex items-center justify-center mb-1.5 shadow-2xs">
+                {item.step}
+              </span>
+              <span className="font-bold text-[#16352A] text-xs">{item.title}</span>
+              <span className="text-[10px] text-[#527064] mt-0.5">{item.desc}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: Submission Form */}
-        <div className="lg:col-span-6 glass-panel p-6 sm:p-8 space-y-5 border-amber-500/20">
-          <div className="flex items-center justify-between border-b border-white/5 pb-3">
-            <h3 className="text-sm font-bold font-heading text-white">
+        <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 space-y-5 border border-[#DCE9E1] shadow-xs">
+          <div className="flex items-center justify-between border-b border-[#DCE9E1] pb-3">
+            <h3 className="text-sm font-bold font-heading text-[#16352A]">
               Log Sustainability Action
             </h3>
-            <span className="text-[11px] font-semibold text-amber-400 flex items-center gap-1">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#059669] border border-[#A7F3D0] flex items-center gap-1">
               <Award className="w-3.5 h-3.5" /> +25 Pts upon Teacher Approval
             </span>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-[#16352A] uppercase tracking-wider mb-1.5">
                 Topic Category
               </label>
               <select
                 value={topicId}
                 onChange={(e) => setTopicId(e.target.value)}
-                className="input-field cursor-pointer"
+                className="input-field cursor-pointer bg-[#F5F9F6] border-[#DCE9E1] focus:bg-white"
                 required
               >
                 {topics.map((t) => (
-                  <option key={t.id} value={t.id} className="bg-slate-900 text-white">
+                  <option key={t.id} value={t.id} className="bg-white text-[#16352A]">
                     {t.name}
                   </option>
                 ))}
@@ -143,7 +173,7 @@ export const ActivitiesPage = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-[#16352A] uppercase tracking-wider mb-1.5">
                 Action Title
               </label>
               <input
@@ -151,13 +181,13 @@ export const ActivitiesPage = () => {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Set up 3-bin segregation at campus cafeteria"
-                className="input-field"
+                className="input-field bg-[#F5F9F6] border-[#DCE9E1] focus:bg-white"
                 required
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-[#16352A] uppercase tracking-wider mb-1.5">
                 Detailed Description of Action Taken
               </label>
               <textarea
@@ -165,17 +195,17 @@ export const ActivitiesPage = () => {
                 onChange={(e) => setDescription(e.target.value)}
                 rows={3}
                 placeholder="Describe what you did, who was involved, and the direct ecological outcome achieved..."
-                className="input-field"
+                className="input-field bg-[#F5F9F6] border-[#DCE9E1] focus:bg-white"
                 required
               />
             </div>
 
             {/* Proof Upload Area */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+              <label className="block text-xs font-semibold text-[#16352A] uppercase tracking-wider mb-1.5">
                 Proof Document / Photo
               </label>
-              <div className="border-2 border-dashed border-white/15 rounded-xl p-5 text-center hover:border-emerald-500/40 transition bg-slate-900/30">
+              <div className="border-2 border-dashed border-[#DCE9E1] rounded-2xl p-6 text-center hover:border-[#059669] transition bg-[#F5F9F6]/60">
                 <input
                   type="file"
                   id="proof-upload"
@@ -184,21 +214,21 @@ export const ActivitiesPage = () => {
                   className="hidden"
                 />
                 <label htmlFor="proof-upload" className="cursor-pointer block">
-                  <Upload className="w-6 h-6 text-slate-400 mx-auto mb-1.5" />
-                  <span className="text-xs font-semibold text-emerald-400 hover:underline">
+                  <Upload className="w-8 h-8 text-[#059669] mx-auto mb-2" />
+                  <span className="text-xs font-semibold text-[#059669] hover:underline">
                     {proofFile ? proofFile.name : 'Upload verification photo or document'}
                   </span>
-                  <p className="text-[10px] text-slate-500 mt-1">
+                  <p className="text-[10px] text-[#527064] mt-1">
                     PNG, JPG, WEBP, or PDF (max 10MB)
                   </p>
                 </label>
 
                 {previewUrl && (
-                  <div className="mt-3 relative inline-block">
+                  <div className="mt-4 relative inline-block">
                     <img
                       src={previewUrl}
                       alt="Proof Preview"
-                      className="w-36 h-24 object-cover rounded-lg border border-white/20 shadow-lg"
+                      className="w-36 h-24 object-cover rounded-xl border border-[#DCE9E1] shadow-xs"
                     />
                   </div>
                 )}
@@ -208,7 +238,7 @@ export const ActivitiesPage = () => {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-primary w-full py-3 text-xs shadow-glow-amber"
+              className="w-full py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-xs shadow-xs disabled:opacity-50 transition"
             >
               {submitting ? 'Submitting to Teacher Queue...' : 'Submit Action for Review'}
             </button>
@@ -217,16 +247,16 @@ export const ActivitiesPage = () => {
 
         {/* Right: Submission History */}
         <div className="lg:col-span-6 space-y-4">
-          <div className="glass-panel p-6 sm:p-8 space-y-4">
-            <h3 className="text-sm font-bold font-heading text-white">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 space-y-4 border border-[#DCE9E1] shadow-xs">
+            <h3 className="text-sm font-bold font-heading text-[#16352A]">
               My Verified Submissions ({activities.length})
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#527064]">
               Approved activities contribute 20% to your Real-World (R) Eco Impact index.
             </p>
 
             {activities.length === 0 ? (
-              <div className="p-8 text-center border border-dashed border-white/10 rounded-xl text-slate-400 text-xs">
+              <div className="p-8 text-center border border-dashed border-[#DCE9E1] rounded-2xl text-[#527064] text-xs bg-[#F5F9F6]">
                 No activities logged yet. Take action in your community and submit your first verification proof!
               </div>
             ) : (
@@ -234,30 +264,30 @@ export const ActivitiesPage = () => {
                 {activities.map((act) => (
                   <div
                     key={act.id}
-                    className="p-4 rounded-xl bg-slate-900/60 border border-white/10 space-y-2.5 transition hover:border-white/20"
+                    className="p-4 rounded-2xl bg-[#F5F9F6] border border-[#DCE9E1] space-y-2.5 transition hover:border-[#059669]"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="badge-tag bg-white/5 text-slate-300 border border-white/10">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white text-[#16352A] border border-[#DCE9E1]">
                         {act.topic_name}
                       </span>
 
                       {act.status === 'approved' ? (
-                        <span className="badge-tag bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-[#16A34A] border border-emerald-200">
                           <CheckCircle2 className="w-3 h-3" /> Approved (+25 Pts)
                         </span>
                       ) : act.status === 'rejected' ? (
-                        <span className="badge-tag bg-rose-500/20 text-rose-400 border border-rose-500/40">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-[#DC2626] border border-rose-200">
                           <XCircle className="w-3 h-3" /> Rejected
                         </span>
                       ) : (
-                        <span className="badge-tag bg-amber-500/20 text-amber-300 border border-amber-500/40">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-[#D97706] border border-amber-200">
                           <Clock className="w-3 h-3" /> Pending Review
                         </span>
                       )}
                     </div>
 
-                    <h4 className="text-sm font-bold text-white font-heading">{act.title}</h4>
-                    <p className="text-xs text-slate-300 leading-relaxed">{act.description}</p>
+                    <h4 className="text-sm font-bold text-[#16352A] font-heading">{act.title}</h4>
+                    <p className="text-xs text-[#527064] leading-relaxed">{act.description}</p>
 
                     {act.proof_url && (
                       <div className="pt-1">
@@ -265,7 +295,7 @@ export const ActivitiesPage = () => {
                           href={`http://192.168.29.30:8000${act.proof_url}`}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-[11px] text-emerald-400 hover:underline flex items-center gap-1"
+                          className="text-[11px] text-[#059669] hover:underline flex items-center gap-1 font-semibold"
                         >
                           <FileText className="w-3 h-3" /> View Submitted Proof
                         </a>
@@ -273,8 +303,8 @@ export const ActivitiesPage = () => {
                     )}
 
                     {act.feedback && (
-                      <div className="p-2.5 rounded-lg bg-slate-950 border border-white/10 text-[11px] text-slate-300">
-                        <span className="font-semibold text-slate-400 block mb-0.5">Instructor Feedback:</span>
+                      <div className="p-3 rounded-xl bg-white border border-[#DCE9E1] text-[11px] text-[#16352A]">
+                        <span className="font-semibold text-[#527064] block mb-0.5">Instructor Feedback:</span>
                         {act.feedback}
                       </div>
                     )}

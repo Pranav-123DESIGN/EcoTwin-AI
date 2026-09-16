@@ -32,41 +32,41 @@ export const EcoSimulatorModal = ({ isOpen, onClose, currentTwin }) => {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-      <div className="glass-panel w-full max-w-xl p-6 sm:p-8 space-y-6 relative border-emerald-500/30">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#16352A]/40 backdrop-blur-sm animate-fade-in">
+      <div className="bg-white rounded-3xl w-full max-w-xl p-6 sm:p-8 space-y-6 relative border border-[#DCE9E1] shadow-2xl">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-xl bg-white/5 text-slate-400 hover:text-white"
+          className="absolute top-5 right-5 p-2 rounded-xl bg-[#F5F9F6] text-[#527064] hover:text-[#16352A] hover:bg-[#E2ECE6] transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="badge-tag bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px]">
-              <Sparkles className="w-3 h-3 text-emerald-400" />
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#ECFDF5] text-[#16A34A] border border-[#A7F3D0]">
+              <Sparkles className="w-3.5 h-3.5 text-[#16A34A]" />
               Formula Sandbox
             </span>
           </div>
-          <h2 className="text-xl font-bold font-heading text-white">
+          <h2 className="text-xl font-bold font-heading text-[#16352A]">
             What-If Eco Impact Simulator
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#527064]">
             Adjust hypothetical performance metrics to see how closing learning loops amplifies your Digital Twin score.
           </p>
         </div>
 
         {/* Live Simulated Result Banner */}
-        <div className="p-5 rounded-2xl bg-gradient-to-r from-emerald-950/40 via-slate-900 to-teal-950/40 border border-emerald-500/30 flex items-center justify-between">
+        <div className="p-5 rounded-2xl bg-gradient-to-r from-[#F0FDF4] to-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-between shadow-sm">
           <div>
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[11px] font-semibold text-[#527064] uppercase tracking-wider block">
               Simulated Eco Impact Score
             </span>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-3xl sm:text-4xl font-extrabold font-heading text-white">
+              <span className="text-3xl sm:text-4xl font-extrabold font-heading text-[#16352A]">
                 {simulatedScore}
               </span>
-              <span className="text-xs text-slate-400">/100</span>
+              <span className="text-xs text-[#527064]">/100</span>
             </div>
           </div>
 
@@ -74,14 +74,14 @@ export const EcoSimulatorModal = ({ isOpen, onClose, currentTwin }) => {
             <span
               className={`inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full border ${
                 delta >= 0
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-                  : 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+                  ? 'bg-white text-[#16A34A] border-[#86EFAC] shadow-xs'
+                  : 'bg-rose-50 text-[#DC2626] border-rose-200 shadow-xs'
               }`}
             >
               <ArrowUpRight className="w-3.5 h-3.5" />
               {delta >= 0 ? `+${delta}` : delta} pts from live
             </span>
-            <span className="text-[10px] text-slate-500 block mt-1">Live baseline: {baselineScore}/100</span>
+            <span className="text-[10px] text-[#527064] block mt-1">Live baseline: {baselineScore}/100</span>
           </div>
         </div>
 
@@ -90,10 +90,10 @@ export const EcoSimulatorModal = ({ isOpen, onClose, currentTwin }) => {
           {controls.map((item) => (
             <div key={item.label} className="space-y-1.5">
               <div className="flex justify-between text-xs">
-                <span className="font-semibold text-slate-200">
-                  {item.label} <span className="text-[10px] text-slate-500 font-normal">({item.weight})</span>
+                <span className="font-semibold text-[#16352A]">
+                  {item.label} <span className="text-[10px] text-[#527064] font-normal">({item.weight})</span>
                 </span>
-                <span className="font-bold text-emerald-400 font-heading">{item.val}%</span>
+                <span className="font-bold text-[#16A34A] font-heading">{item.val}%</span>
               </div>
 
               <input
@@ -102,14 +102,14 @@ export const EcoSimulatorModal = ({ isOpen, onClose, currentTwin }) => {
                 max="100"
                 value={item.val}
                 onChange={(e) => item.setter(Number(e.target.value))}
-                className="w-full accent-emerald-500 cursor-pointer h-2 bg-slate-800 rounded-lg"
+                className="w-full accent-[#16A34A] cursor-pointer h-2 bg-[#E2ECE6] rounded-lg"
               />
-              <p className="text-[10px] text-slate-500">{item.desc}</p>
+              <p className="text-[10px] text-[#527064]">{item.desc}</p>
             </div>
           ))}
         </div>
 
-        <div className="pt-3 border-t border-white/10 flex justify-end">
+        <div className="pt-3 border-t border-[#DCE9E1] flex justify-end">
           <button onClick={onClose} className="btn-primary text-xs py-2 px-5">
             <CheckCircle2 className="w-4 h-4 mr-1" />
             Apply Insights & Close

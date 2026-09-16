@@ -24,50 +24,48 @@ export const LevelProgressBar = ({ points = 0, level = 1 }) => {
   }
 
   return (
-    <div className="glass-panel p-6 space-y-4">
+    <div className="card-base p-6 space-y-4 bg-white border border-[#DCE9E1] rounded-2xl shadow-sm">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 p-0.5 shadow-lg shadow-emerald-500/20">
-            <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
-              <Award className="w-6 h-6 text-emerald-400" />
-            </div>
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-2xl bg-emerald-100 flex items-center justify-center text-emerald-700 shadow-xs shrink-0">
+            <Award className="w-6 h-6" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-emerald-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">
                 Level {level}
               </span>
-              <span className="text-slate-500">•</span>
-              <h3 className="text-sm font-bold text-white font-heading">{currentLevelInfo.name}</h3>
+              <span className="text-[#DCE9E1]">•</span>
+              <h3 className="text-sm font-bold text-[#16352A] font-heading">{currentLevelInfo.name}</h3>
             </div>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#527064] mt-0.5">
               {nextLevelInfo ? `${pointsNeeded} points until Level ${level + 1} (${nextLevelInfo.name})` : 'Maximum level achieved!'}
             </p>
           </div>
         </div>
 
         <div className="text-right">
-          <span className="flex items-center justify-end gap-1 text-base font-bold text-amber-400 font-heading">
-            <Zap className="w-4 h-4 fill-amber-400" />
+          <span className="flex items-center justify-end gap-1 text-base font-bold text-amber-600 font-heading">
+            <Zap className="w-4 h-4 fill-amber-500 text-amber-500" />
             {points}
           </span>
-          <span className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">
+          <span className="text-[10px] text-[#7A998B] uppercase tracking-wider font-semibold">
             Total Points
           </span>
         </div>
       </div>
 
-      {/* Progress bar */}
+      {/* Progress Bar */}
       <div className="space-y-1.5">
-        <div className="h-2.5 w-full bg-slate-800 rounded-full overflow-hidden p-0.5">
+        <div className="h-2.5 w-full bg-[#E2ECE6] rounded-full overflow-hidden p-0.5">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-400 transition-all duration-700 shadow-sm shadow-emerald-500/50"
+            className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 transition-all duration-700"
             style={{ width: `${progress}%` }}
           ></div>
         </div>
-        <div className="flex justify-between text-[11px] text-slate-500 font-medium">
+        <div className="flex justify-between text-[11px] text-[#7A998B] font-medium">
           <span>{currentLevelInfo.min} pts</span>
-          <span>{progress}% towards next rank</span>
+          <span className="text-[#527064] font-semibold">{progress}% towards next rank</span>
           <span>{nextLevelInfo ? `${nextLevelInfo.min} pts` : 'Max'}</span>
         </div>
       </div>

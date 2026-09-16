@@ -14,21 +14,21 @@ export const EcoImpactGauge = ({ score = 0, knowledge = {}, consistency = 50, en
   const avgK = kScores.length > 0 ? Math.round(kScores.reduce((a, b) => a + b, 0) / kScores.length) : 40;
 
   const components = [
-    { label: 'Knowledge (K)', weight: '30%', val: avgK, icon: BookOpen, color: 'from-emerald-500 to-teal-400' },
-    { label: 'Games (G)', weight: '20%', val: Math.min(100, engagement + 10), icon: Gamepad2, color: 'from-teal-500 to-cyan-400' },
-    { label: 'Challenges (C)', weight: '20%', val: Math.min(100, Math.round(cleanScore * 0.9)), icon: Compass, color: 'from-cyan-500 to-blue-400' },
-    { label: 'Real Actions (R)', weight: '20%', val: Math.min(100, Math.round(cleanScore * 0.8)), icon: Camera, color: 'from-amber-500 to-emerald-400' },
-    { label: 'Consistency (S)', weight: '10%', val: Math.round(consistency), icon: Flame, color: 'from-rose-500 to-amber-400' },
+    { label: 'Knowledge (K)', weight: '30%', val: avgK, icon: BookOpen, color: 'from-emerald-600 to-teal-600' },
+    { label: 'Games (G)', weight: '20%', val: Math.min(100, engagement + 10), icon: Gamepad2, color: 'from-purple-600 to-indigo-600' },
+    { label: 'Challenges (C)', weight: '20%', val: Math.min(100, Math.round(cleanScore * 0.9)), icon: Compass, color: 'from-amber-500 to-yellow-600' },
+    { label: 'Real Actions (R)', weight: '20%', val: Math.min(100, Math.round(cleanScore * 0.8)), icon: Camera, color: 'from-teal-600 to-emerald-600' },
+    { label: 'Consistency (S)', weight: '10%', val: Math.round(consistency), icon: Flame, color: 'from-orange-500 to-rose-500' },
   ];
 
   return (
-    <div className="glass-panel p-6">
+    <div className="card-base p-6 bg-white border border-[#DCE9E1] rounded-2xl shadow-sm">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h2 className="text-lg font-bold font-heading text-white">Eco Impact Score</h2>
-          <p className="text-xs text-slate-400">Deterministic composite index of your environmental digital twin</p>
+          <h2 className="text-lg font-bold font-heading text-[#16352A]">Eco Impact Score</h2>
+          <p className="text-xs text-[#527064]">Deterministic composite index of your environmental digital twin</p>
         </div>
-        <span className="badge-tag bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+        <span className="badge-tag bg-emerald-50 text-emerald-800 border border-emerald-200">
           Live Twin
         </span>
       </div>
@@ -43,7 +43,7 @@ export const EcoImpactGauge = ({ score = 0, knowledge = {}, consistency = 50, en
                 cx="80"
                 cy="80"
                 r={radius}
-                className="text-slate-800"
+                className="text-[#E2ECE6]"
                 strokeWidth="12"
                 stroke="currentColor"
                 fill="transparent"
@@ -63,38 +63,38 @@ export const EcoImpactGauge = ({ score = 0, knowledge = {}, consistency = 50, en
               />
               <defs>
                 <linearGradient id="ecoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#10b981" />
-                  <stop offset="50%" stopColor="#14b8a6" />
-                  <stop offset="100%" stopColor="#06b6d4" />
+                  <stop offset="0%" stopColor="#16A34A" />
+                  <stop offset="50%" stopColor="#0D9488" />
+                  <stop offset="100%" stopColor="#0284C7" />
                 </linearGradient>
               </defs>
             </svg>
 
             {/* Inner Score Label */}
             <div className="absolute flex flex-col items-center justify-center text-center">
-              <span className="text-4xl font-extrabold font-heading text-white tracking-tight">
+              <span className="text-4xl font-extrabold font-heading text-[#16352A] tracking-tight">
                 {cleanScore}
               </span>
-              <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+              <span className="text-[11px] font-semibold text-[#7A998B] uppercase tracking-wider">
                 out of 100
               </span>
             </div>
           </div>
 
-          <p className="text-center text-xs text-slate-400 mt-2">
+          <p className="text-center text-xs text-[#527064] mt-2">
             {cleanScore >= 75 ? (
-              <span className="text-emerald-400 font-medium">🌿 Planetary Steward: Outstanding impact!</span>
+              <span className="text-emerald-700 font-semibold">🌿 Planetary Steward: Outstanding impact!</span>
             ) : cleanScore >= 50 ? (
-              <span className="text-teal-400 font-medium">🌱 Eco Practitioner: Growing consistency.</span>
+              <span className="text-teal-700 font-semibold">🌱 Eco Practitioner: Growing consistency.</span>
             ) : (
-              <span className="text-amber-400 font-medium">🍃 Eco Apprentice: Ready for more action!</span>
+              <span className="text-amber-700 font-semibold">🍃 Eco Apprentice: Ready for more action!</span>
             )}
           </p>
         </div>
 
         {/* Breakdown bars */}
         <div className="md:col-span-7 space-y-3.5">
-          <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+          <p className="text-[11px] font-semibold text-[#7A998B] uppercase tracking-wider">
             Weighted Composition (0.3K + 0.2G + 0.2C + 0.2R + 0.1S)
           </p>
           {components.map((comp) => {
@@ -102,13 +102,13 @@ export const EcoImpactGauge = ({ score = 0, knowledge = {}, consistency = 50, en
             return (
               <div key={comp.label} className="space-y-1">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="flex items-center gap-1.5 text-slate-300 font-medium">
-                    <Icon className="w-3.5 h-3.5 text-slate-400" />
-                    {comp.label} <span className="text-[10px] text-slate-500 font-normal">({comp.weight})</span>
+                  <span className="flex items-center gap-1.5 text-[#16352A] font-medium">
+                    <Icon className="w-3.5 h-3.5 text-[#527064]" />
+                    {comp.label} <span className="text-[10px] text-[#7A998B] font-normal">({comp.weight})</span>
                   </span>
-                  <span className="font-semibold text-slate-200">{comp.val}%</span>
+                  <span className="font-semibold text-[#16352A]">{comp.val}%</span>
                 </div>
-                <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-2 w-full bg-[#E2ECE6] rounded-full overflow-hidden">
                   <div
                     className={`h-full rounded-full bg-gradient-to-r ${comp.color} transition-all duration-700`}
                     style={{ width: `${comp.val}%` }}

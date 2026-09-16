@@ -88,19 +88,19 @@ export const ActivityReviewPage = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-white flex items-center gap-3">
-            <span className="p-2 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
+          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-[#16352A] flex items-center gap-3">
+            <span className="p-2.5 rounded-2xl bg-indigo-50 border border-indigo-200 text-indigo-700 shadow-sm">
               <CheckSquare className="w-6 h-6" />
             </span>
             Action Proof Verification Queue
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-2xl">
-            Human-in-the-loop teacher verification of photographic proofs. Approving awards <strong className="text-emerald-300">+25 points</strong> and elevates the student's Real-World (<strong className="text-emerald-300">R</strong>) Eco Impact index.
+          <p className="text-xs sm:text-sm text-[#527064] mt-1.5 max-w-2xl font-medium">
+            Human-in-the-loop teacher verification of photographic proofs. Approving awards <strong className="text-emerald-700 font-semibold">+25 points</strong> and elevates the student's Real-World (<strong className="text-emerald-700 font-semibold">R</strong>) Eco Impact index.
           </p>
         </div>
 
         {/* Status Filter */}
-        <div className="flex items-center gap-1 bg-slate-900/90 p-1.5 rounded-2xl border border-white/10 text-xs self-start sm:self-auto shadow-inner">
+        <div className="flex items-center gap-1 bg-white p-1.5 rounded-2xl border border-[#DCE9E1] text-xs self-start sm:self-auto shadow-sm">
           {['pending', 'approved', 'rejected'].map((s) => (
             <button
               key={s}
@@ -108,10 +108,10 @@ export const ActivityReviewPage = () => {
                 try { soundFx.playTap(); } catch (e) {}
                 setFilterStatus(s);
               }}
-              className={`px-3.5 py-1.5 rounded-xl capitalize transition font-medium ${
+              className={`px-3.5 py-1.5 rounded-xl capitalize transition font-semibold ${
                 filterStatus === s
-                  ? 'bg-indigo-500/20 text-indigo-300 font-semibold border border-indigo-500/30 shadow-sm'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-indigo-50 text-indigo-700 border border-indigo-200 shadow-xs'
+                  : 'text-[#527064] hover:text-[#16352A] hover:bg-[#F5F9F6]'
               }`}
             >
               {s}
@@ -122,28 +122,31 @@ export const ActivityReviewPage = () => {
 
       {loading ? (
         <div className="flex items-center justify-center min-h-[50vh]">
-          <div className="w-9 h-9 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-9 h-9 border-2 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
         </div>
       ) : activities.length === 0 ? (
-        <div className="glass-panel p-12 text-center text-slate-400 text-xs space-y-2.5">
-          <CheckCircle2 className="w-9 h-9 text-emerald-400 mx-auto opacity-70" />
-          <p className="font-semibold text-slate-200 text-sm">Verification queue is completely clear!</p>
-          <p>No student submissions currently match the '{filterStatus}' filter.</p>
+        <div className="bg-white rounded-3xl p-12 text-center text-[#527064] text-xs space-y-3 border border-[#DCE9E1] shadow-[0_4px_20px_rgba(20,80,50,0.06)]">
+          <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center mx-auto shadow-sm">
+            <CheckCircle2 className="w-7 h-7" />
+          </div>
+          <p className="font-bold text-[#16352A] text-base">Verification queue is completely clear!</p>
+          <p className="max-w-md mx-auto">No student submissions currently match the <span className="font-semibold text-indigo-700">'{filterStatus}'</span> filter.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {activities.map((act) => (
             <div
               key={act.id}
-              className="glass-panel p-6 flex flex-col justify-between space-y-4 border-white/10 hover:border-indigo-500/30 transition-all duration-300"
+              className="bg-white rounded-3xl p-6 flex flex-col justify-between space-y-4 border border-[#DCE9E1] hover:border-indigo-300 hover:shadow-[0_8px_30px_rgba(20,80,50,0.08)] transition-all duration-300"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="badge-tag bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-semibold">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                    <Sparkles className="w-3 h-3 text-indigo-500" />
                     {act.topic_name}
                   </span>
-                  <span className="text-[11px] text-slate-400 flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5" />
+                  <span className="text-[11px] text-[#527064] font-medium flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-[#527064]" />
                     {new Date(act.submitted_at).toLocaleDateString(undefined, {
                       month: 'short',
                       day: 'numeric',
@@ -153,24 +156,24 @@ export const ActivityReviewPage = () => {
                 </div>
 
                 <div>
-                  <h3 className="text-base font-bold font-heading text-white">{act.title}</h3>
-                  <p className="text-xs text-indigo-300 font-semibold mt-0.5">
+                  <h3 className="text-base font-bold font-heading text-[#16352A]">{act.title}</h3>
+                  <p className="text-xs text-indigo-700 font-semibold mt-0.5">
                     Submitted by: {act.student_name}
                   </p>
                 </div>
 
-                <div className="text-xs text-slate-300 leading-relaxed bg-slate-900/70 p-3.5 rounded-xl border border-white/5 space-y-1">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                <div className="text-xs text-[#16352A] leading-relaxed bg-[#F5F9F6] p-4 rounded-2xl border border-[#DCE9E1] space-y-1">
+                  <span className="text-[10px] uppercase font-bold text-[#527064] block tracking-wider">
                     Student Narrative:
                   </span>
-                  <p>"{act.description}"</p>
+                  <p className="font-medium italic">"{act.description}"</p>
                 </div>
 
                 {act.proof_url && (
                   <div className="pt-1 flex items-center gap-2">
                     <button
                       onClick={() => setPreviewImage(`${API_HOST}${act.proof_url}`)}
-                      className="inline-flex items-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 bg-emerald-950/40 hover:bg-emerald-950/70 px-3 py-1.5 rounded-xl border border-emerald-500/30 transition shadow-sm"
+                      className="inline-flex items-center gap-1.5 text-xs text-emerald-800 hover:text-emerald-900 bg-emerald-50 hover:bg-emerald-100 px-3.5 py-1.5 rounded-xl border border-emerald-200 font-semibold transition shadow-xs"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>Inspect Photo Proof</span>
@@ -179,7 +182,7 @@ export const ActivityReviewPage = () => {
                       href={`${API_HOST}${act.proof_url}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition"
+                      className="p-1.5 text-[#527064] hover:text-[#16352A] rounded-xl hover:bg-[#ECF5EF] transition border border-transparent hover:border-[#DCE9E1]"
                       title="Open in new tab"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -188,10 +191,9 @@ export const ActivityReviewPage = () => {
                 )}
               </div>
 
-
               {/* Review Actions (if pending) */}
               {act.status === 'pending' ? (
-                <div className="pt-3 border-t border-white/5 space-y-3">
+                <div className="pt-3 border-t border-[#DCE9E1] space-y-3">
                   {/* Quick feedback tags */}
                   <div className="flex flex-wrap gap-1.5">
                     {[
@@ -202,7 +204,7 @@ export const ActivityReviewPage = () => {
                       <button
                         key={tag}
                         onClick={() => applyQuickFeedback(act.id, tag)}
-                        className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition"
+                        className="text-[10px] font-medium px-2.5 py-1 rounded-lg bg-[#F5F9F6] hover:bg-[#ECF5EF] text-[#527064] hover:text-[#16352A] border border-[#DCE9E1] transition"
                       >
                         {tag}
                       </button>
@@ -216,14 +218,14 @@ export const ActivityReviewPage = () => {
                       setFeedbackInputs({ ...feedbackInputs, [act.id]: e.target.value })
                     }
                     placeholder="Encouraging feedback or reason for review..."
-                    className="input-field text-xs py-2 w-full"
+                    className="w-full text-xs py-2.5 px-3.5 rounded-xl border border-[#DCE9E1] bg-[#F5F9F6] focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 text-[#16352A] placeholder-[#527064]/60 transition"
                   />
 
                   <div className="flex gap-2">
                     <button
                       onClick={() => handleReview(act, 'approved')}
                       disabled={processingId === act.id}
-                      className="btn-primary flex-1 text-xs py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 shadow-sm"
+                      className="flex-1 text-xs py-2.5 px-4 rounded-xl font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] transition shadow-sm flex items-center justify-center disabled:opacity-50"
                     >
                       <CheckCircle2 className="w-4 h-4 mr-1.5" />
                       Approve (+25 Pts)
@@ -231,7 +233,7 @@ export const ActivityReviewPage = () => {
                     <button
                       onClick={() => handleReview(act, 'rejected')}
                       disabled={processingId === act.id}
-                      className="btn-secondary text-xs py-2.5 px-4 hover:border-rose-500/40 hover:text-rose-300"
+                      className="text-xs py-2.5 px-4 rounded-xl font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 active:scale-[0.99] transition flex items-center justify-center disabled:opacity-50"
                     >
                       <XCircle className="w-4 h-4 mr-1.5" />
                       Reject
@@ -239,16 +241,19 @@ export const ActivityReviewPage = () => {
                   </div>
                 </div>
               ) : (
-                <div className="pt-3 border-t border-white/5 text-xs flex justify-between items-center text-slate-400">
-                  <span className="capitalize font-semibold text-slate-300 flex items-center gap-1.5">
+                <div className="pt-3 border-t border-[#DCE9E1] text-xs flex justify-between items-center text-[#527064]">
+                  <span className="capitalize font-semibold flex items-center gap-1.5">
                     {act.status === 'approved' ? (
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <span className="inline-flex items-center gap-1 text-emerald-700 font-bold bg-emerald-50 px-2.5 py-0.5 rounded-lg border border-emerald-200">
+                        <CheckCircle2 className="w-3.5 h-3.5" /> Approved
+                      </span>
                     ) : (
-                      <XCircle className="w-3.5 h-3.5 text-rose-400" />
+                      <span className="inline-flex items-center gap-1 text-rose-700 font-bold bg-rose-50 px-2.5 py-0.5 rounded-lg border border-rose-200">
+                        <XCircle className="w-3.5 h-3.5" /> Rejected
+                      </span>
                     )}
-                    Status: {act.status}
                   </span>
-                  {act.feedback && <span className="text-[11px] truncate max-w-xs italic text-slate-300">"{act.feedback}"</span>}
+                  {act.feedback && <span className="text-[11px] truncate max-w-xs italic text-[#527064] font-medium">"{act.feedback}"</span>}
                 </div>
               )}
             </div>
@@ -258,28 +263,30 @@ export const ActivityReviewPage = () => {
 
       {/* Lightbox Modal for Photo Proof */}
       {previewImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="relative max-w-2xl w-full glass-panel p-4 border border-white/20 shadow-2xl">
-            <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
-              <span className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-400" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+          <div className="relative max-w-2xl w-full bg-white rounded-3xl p-5 border border-[#DCE9E1] shadow-2xl">
+            <div className="flex items-center justify-between pb-3 border-b border-[#DCE9E1] mb-3">
+              <span className="text-xs font-bold text-[#16352A] uppercase tracking-wider flex items-center gap-2">
+                <div className="p-1 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200">
+                  <ShieldCheck className="w-4 h-4" />
+                </div>
                 Submitted Photographic Evidence
               </span>
               <button
                 onClick={() => setPreviewImage(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition"
+                className="p-1.5 rounded-xl text-[#527064] hover:text-[#16352A] hover:bg-[#F5F9F6] border border-transparent hover:border-[#DCE9E1] transition"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="rounded-xl overflow-hidden bg-slate-950 flex items-center justify-center max-h-[70vh]">
+            <div className="rounded-2xl overflow-hidden bg-[#F5F9F6] border border-[#DCE9E1] flex items-center justify-center max-h-[70vh]">
               <img
                 src={previewImage}
                 alt="Photographic evidence"
-                className="max-h-[68vh] w-auto object-contain rounded-lg"
+                className="max-h-[68vh] w-auto object-contain rounded-xl"
                 onError={(e) => {
                   e.target.style.display = 'none';
-                  e.target.parentElement.innerHTML = '<p class="p-8 text-xs text-slate-400">Unable to preview image directly. You can inspect it via the direct link.</p>';
+                  e.target.parentElement.innerHTML = '<p class="p-8 text-xs text-[#527064]">Unable to preview image directly. You can inspect it via the direct link.</p>';
                 }}
               />
             </div>

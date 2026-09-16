@@ -176,39 +176,42 @@ export const GamesPage = () => {
   const correctCountSoFar = Object.values(answeredMap).filter((a) => a.isCorrect).length;
 
   return (
-    <div className="space-y-6 pb-20 md:pb-12 max-w-5xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="space-y-6 pb-20 md:pb-12">
+      {/* Header Banner */}
+      <div className="p-6 rounded-3xl bg-gradient-to-r from-[#F5F3FF] to-[#EDE9FE] border border-[#DDD6FE] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-white flex items-center gap-2.5">
-            <Gamepad2 className="w-8 h-8 text-teal-400" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#7C3AED] border border-[#C4B5FD] mb-2 shadow-2xs">
+            <Gamepad2 className="w-3.5 h-3.5 text-[#7C3AED]" />
+            <span>Interactive Decision Engine</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-[#16352A] flex items-center gap-2.5">
             AI Scenario Decision Sandbox
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-[#527064] mt-1 max-w-2xl">
             Solve 10 real-world planetary dilemmas per subject. Always non-repeating scenarios with precision mistake analysis.
           </p>
         </div>
 
         {/* Global Stats or Level Indicator */}
-        <div className="flex items-center gap-2 bg-slate-900/80 border border-teal-500/20 px-3.5 py-1.5 rounded-xl self-start sm:self-auto">
-          <Award className="w-4 h-4 text-amber-400" />
-          <span className="text-xs text-slate-300 font-medium">
-            10 Questions • Up to <strong className="text-amber-400">+30 Pts</strong>
+        <div className="flex items-center gap-2 bg-white border border-[#C4B5FD] px-4 py-2 rounded-2xl self-start sm:self-auto shadow-2xs">
+          <Award className="w-4 h-4 text-[#D97706]" />
+          <span className="text-xs text-[#16352A] font-semibold">
+            10 Questions • Up to <strong className="text-[#D97706] font-bold">+30 Pts</strong>
           </span>
         </div>
       </div>
 
       {/* Topic Switcher & Difficulty Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl glass-panel">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-3xl bg-white border border-[#DCE9E1] shadow-xs">
         <div className="flex flex-wrap gap-1.5 sm:gap-2">
           {topics.map((t) => (
             <button
               key={t.id}
               onClick={() => handleTopicChange(t.id)}
-              className={`px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold transition ${
+              className={`px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-2xl text-xs font-semibold transition ${
                 selectedTopicId === t.id
-                  ? 'bg-teal-500 text-slate-950 shadow-md shadow-teal-500/20'
-                  : 'bg-white/5 text-slate-400 hover:text-white hover:bg-white/10'
+                  ? 'bg-[#7C3AED] text-white shadow-md shadow-purple-500/20'
+                  : 'bg-[#F5F9F6] text-[#527064] hover:text-[#16352A] hover:bg-[#E2ECE6]'
               }`}
             >
               {t.name}
@@ -217,13 +220,13 @@ export const GamesPage = () => {
         </div>
 
         {/* Difficulty Pill */}
-        <div className="flex items-center gap-1 bg-slate-950/80 p-1 rounded-xl border border-white/10 text-xs">
+        <div className="flex items-center gap-1 bg-[#F5F9F6] p-1.5 rounded-2xl border border-[#DCE9E1] text-xs">
           {['beginner', 'intermediate', 'advanced'].map((d) => (
             <button
               key={d}
               onClick={() => handleDifficultyChange(d)}
-              className={`px-2.5 py-1 rounded-lg capitalize transition text-[11px] font-medium ${
-                difficulty === d ? 'bg-teal-500/20 text-teal-300 font-semibold' : 'text-slate-400 hover:text-white'
+              className={`px-3 py-1 rounded-xl capitalize transition text-[11px] font-semibold ${
+                difficulty === d ? 'bg-[#7C3AED] text-white shadow-xs' : 'text-[#527064] hover:text-[#16352A]'
               }`}
             >
               {d}
@@ -234,16 +237,16 @@ export const GamesPage = () => {
 
       {/* Main Sandbox Stage */}
       {loadingRound ? (
-        <div className="glass-panel p-12 sm:p-16 flex flex-col items-center justify-center text-center space-y-4">
+        <div className="bg-white rounded-3xl p-12 sm:p-16 border border-[#DCE9E1] shadow-xs flex flex-col items-center justify-center text-center space-y-4">
           <div className="relative">
-            <Sparkles className="w-10 h-10 text-teal-400 animate-spin" />
-            <div className="absolute inset-0 blur-lg bg-teal-400/20 -z-10 rounded-full" />
+            <Sparkles className="w-10 h-10 text-[#7C3AED] animate-spin" />
+            <div className="absolute inset-0 blur-lg bg-purple-400/20 -z-10 rounded-full" />
           </div>
           <div>
-            <h3 className="text-base font-semibold text-slate-100">
+            <h3 className="text-base font-bold text-[#16352A]">
               Generating 10 Fresh Scenarios for {activeTopic?.name}...
             </h3>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[#527064] mt-1">
               Selecting unattempted dilemmas with Gemini 1.5 Flash • Zero duplicate questions
             </p>
           </div>
@@ -254,27 +257,27 @@ export const GamesPage = () => {
            ========================================================== */
         <div className="space-y-6">
           {/* Performance Hero Card */}
-          <div className="glass-panel p-6 sm:p-8 border-teal-500/30 bg-gradient-to-br from-slate-900/90 via-teal-950/30 to-slate-900/90 text-center space-y-5">
-            <div className="inline-flex items-center justify-center p-3 rounded-full bg-teal-500/10 border border-teal-500/30">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDD6FE] shadow-sm text-center space-y-5">
+            <div className="inline-flex items-center justify-center p-3 rounded-2xl bg-[#F5F3FF] border border-[#DDD6FE]">
               {roundResult.score_percentage >= 70 ? (
-                <Trophy className="w-10 h-10 text-amber-400 animate-bounce" />
+                <Trophy className="w-10 h-10 text-[#D97706] animate-bounce" />
               ) : (
-                <Target className="w-10 h-10 text-teal-400" />
+                <Target className="w-10 h-10 text-[#7C3AED]" />
               )}
             </div>
 
             <div>
-              <span className="badge-tag bg-teal-500/10 text-teal-300 border border-teal-500/30 mb-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F5F3FF] text-[#7C3AED] border border-[#DDD6FE] mb-2">
                 {activeTopic?.name} • {difficulty.toUpperCase()} ROUND COMPLETE
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold font-heading text-white mt-2">
+              <h2 className="text-2xl sm:text-3xl font-bold font-heading text-[#16352A] mt-2">
                 {roundResult.score_percentage >= 90
                   ? 'Outstanding Planetary Leadership! 🌍'
                   : roundResult.score_percentage >= 70
                   ? 'Great Environmental Decision-Making! 🌱'
                   : 'Valuable Learning Session — Review Mistakes Below! 📚'}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl mx-auto">
+              <p className="text-xs sm:text-sm text-[#527064] mt-1 max-w-xl mx-auto">
                 {roundResult.mistakes_count === 0
                   ? 'Flawless execution! You made the optimal sustainable decision across all 10 real-world scenarios.'
                   : `You made ${roundResult.correct_count} optimal decisions and have ${roundResult.mistakes_count} mistake${
@@ -285,36 +288,36 @@ export const GamesPage = () => {
 
             {/* Metrics Ribbon */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto pt-2">
-              <div className="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                <span className="text-[11px] uppercase tracking-wider text-slate-400">Score</span>
-                <p className="text-xl sm:text-2xl font-bold text-white font-heading">
+              <div className="p-4 rounded-2xl bg-[#F5F9F6] border border-[#DCE9E1]">
+                <span className="text-[11px] uppercase tracking-wider text-[#527064] font-semibold">Score</span>
+                <p className="text-xl sm:text-2xl font-extrabold text-[#16352A] font-heading mt-0.5">
                   {roundResult.correct_count}/{roundResult.total_questions}
                 </p>
-                <span className="text-[10px] text-teal-400 font-semibold">{roundResult.score_percentage}%</span>
+                <span className="text-[10px] text-[#7C3AED] font-semibold">{roundResult.score_percentage}%</span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                <span className="text-[11px] uppercase tracking-wider text-slate-400">Mistakes</span>
-                <p className="text-xl sm:text-2xl font-bold text-rose-400 font-heading">
+              <div className="p-4 rounded-2xl bg-[#F5F9F6] border border-[#DCE9E1]">
+                <span className="text-[11px] uppercase tracking-wider text-[#527064] font-semibold">Mistakes</span>
+                <p className="text-xl sm:text-2xl font-extrabold text-[#DC2626] font-heading mt-0.5">
                   {roundResult.mistakes_count}
                 </p>
-                <span className="text-[10px] text-slate-400">Items to study</span>
+                <span className="text-[10px] text-[#527064]">Items to study</span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                <span className="text-[11px] uppercase tracking-wider text-slate-400">Points</span>
-                <p className="text-xl sm:text-2xl font-bold text-amber-400 font-heading">
+              <div className="p-4 rounded-2xl bg-[#F5F9F6] border border-[#DCE9E1]">
+                <span className="text-[11px] uppercase tracking-wider text-[#527064] font-semibold">Points</span>
+                <p className="text-xl sm:text-2xl font-extrabold text-[#D97706] font-heading mt-0.5">
                   +{roundResult.points_earned}
                 </p>
-                <span className="text-[10px] text-slate-400">Eco Points</span>
+                <span className="text-[10px] text-[#527064]">Eco Points</span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-950/60 border border-white/5">
-                <span className="text-[11px] uppercase tracking-wider text-slate-400">Eco Impact</span>
-                <p className="text-xl sm:text-2xl font-bold text-emerald-400 font-heading">
+              <div className="p-4 rounded-2xl bg-[#F5F9F6] border border-[#DCE9E1]">
+                <span className="text-[11px] uppercase tracking-wider text-[#527064] font-semibold">Eco Impact</span>
+                <p className="text-xl sm:text-2xl font-extrabold text-[#16A34A] font-heading mt-0.5">
                   {roundResult.new_eco_impact_score}
                 </p>
-                <span className="text-[10px] text-slate-400">Twin Score /100</span>
+                <span className="text-[10px] text-[#527064]">Twin Score /100</span>
               </div>
             </div>
 
@@ -322,7 +325,7 @@ export const GamesPage = () => {
             <div className="flex flex-wrap items-center justify-center gap-3 pt-3">
               <button
                 onClick={() => loadGameRound(selectedTopicId, difficulty)}
-                className="btn-primary py-2.5 px-5 text-xs flex items-center gap-2 shadow-lg shadow-teal-500/20"
+                className="py-2.5 px-5 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold text-xs flex items-center gap-2 shadow-xs transition"
               >
                 <RotateCcw className="w-4 h-4" />
                 Play 10 New Scenarios (Always Fresh)
@@ -330,55 +333,55 @@ export const GamesPage = () => {
 
               <button
                 onClick={() => navigate('/mentor')}
-                className="btn-secondary py-2.5 px-4 text-xs flex items-center gap-2"
+                className="py-2.5 px-4 rounded-xl bg-white hover:bg-[#F5F9F6] border border-[#DCE9E1] text-[#16352A] font-semibold text-xs flex items-center gap-2 shadow-xs transition"
               >
-                <MessageSquare className="w-4 h-4 text-teal-400" />
+                <MessageSquare className="w-4 h-4 text-[#7C3AED]" />
                 Discuss Mistakes with Eco Mentor
               </button>
             </div>
           </div>
 
           {/* Precision Mistake Study Guide */}
-          <div className="glass-panel p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DCE9E1] shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#DCE9E1] pb-4">
               <div>
-                <h3 className="text-base sm:text-lg font-bold font-heading text-white flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-teal-400" />
+                <h3 className="text-base sm:text-lg font-bold font-heading text-[#16352A] flex items-center gap-2">
+                  <BookOpen className="w-5 h-5 text-[#7C3AED]" />
                   Precision Learning & Mistake Breakdown
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-[#527064] mt-0.5">
                   Detailed analysis of all 10 scenarios. Understand exactly why choices are right or wrong.
                 </p>
               </div>
 
               {/* Filter Pills */}
-              <div className="flex items-center gap-1.5 bg-slate-900/80 p-1 rounded-xl border border-white/10 text-xs">
+              <div className="flex items-center gap-1.5 bg-[#F5F9F6] p-1.5 rounded-2xl border border-[#DCE9E1] text-xs">
                 <button
                   onClick={() => setReviewFilter('all')}
-                  className={`px-3 py-1 rounded-lg transition text-xs font-medium ${
+                  className={`px-3 py-1 rounded-xl transition text-xs font-semibold ${
                     reviewFilter === 'all'
-                      ? 'bg-teal-500 text-slate-950 font-semibold'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#7C3AED] text-white shadow-xs'
+                      : 'text-[#527064] hover:text-[#16352A]'
                   }`}
                 >
                   All (10)
                 </button>
                 <button
                   onClick={() => setReviewFilter('mistakes')}
-                  className={`px-3 py-1 rounded-lg transition text-xs font-medium flex items-center gap-1 ${
+                  className={`px-3 py-1 rounded-xl transition text-xs font-semibold flex items-center gap-1 ${
                     reviewFilter === 'mistakes'
-                      ? 'bg-rose-500 text-white font-semibold'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#DC2626] text-white shadow-xs'
+                      : 'text-[#527064] hover:text-[#16352A]'
                   }`}
                 >
                   <XCircle className="w-3.5 h-3.5" /> Mistakes ({roundResult.mistakes_count})
                 </button>
                 <button
                   onClick={() => setReviewFilter('correct')}
-                  className={`px-3 py-1 rounded-lg transition text-xs font-medium flex items-center gap-1 ${
+                  className={`px-3 py-1 rounded-xl transition text-xs font-semibold flex items-center gap-1 ${
                     reviewFilter === 'correct'
-                      ? 'bg-emerald-500 text-slate-950 font-semibold'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-[#16A34A] text-white shadow-xs'
+                      : 'text-[#527064] hover:text-[#16352A]'
                   }`}
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" /> Correct ({roundResult.correct_count})
@@ -399,29 +402,29 @@ export const GamesPage = () => {
                     key={item.game_id}
                     className={`p-5 rounded-2xl border transition ${
                       item.is_correct
-                        ? 'bg-emerald-950/20 border-emerald-500/30'
-                        : 'bg-rose-950/20 border-rose-500/40'
+                        ? 'bg-[#F0FDF4] border-[#BBF7D0]'
+                        : 'bg-[#FEF2F2] border-[#FECACA]'
                     }`}
                   >
                     {/* Item Header */}
                     <div className="flex items-center justify-between gap-3 mb-3">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#527064] flex items-center gap-1.5">
                         Question {item.question_number} of 10
                       </span>
 
                       {item.is_correct ? (
-                        <span className="badge-tag bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Correct Decision
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-[#16A34A] border border-emerald-200">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" /> Correct Decision
                         </span>
                       ) : (
-                        <span className="badge-tag bg-rose-500/20 text-rose-300 border border-rose-500/40 flex items-center gap-1">
-                          <XCircle className="w-3.5 h-3.5 text-rose-400" /> Mistake to Study
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-[#DC2626] border border-rose-200">
+                          <XCircle className="w-3.5 h-3.5 text-[#DC2626]" /> Mistake to Study
                         </span>
                       )}
                     </div>
 
                     {/* Dilemma Text */}
-                    <p className="text-xs sm:text-sm font-semibold text-slate-100 leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm font-bold text-[#16352A] leading-relaxed mb-4">
                       {item.scenario_text}
                     </p>
 
@@ -432,26 +435,26 @@ export const GamesPage = () => {
                         const isStudentChoice = item.selected_option?.trim().startsWith(optLetter);
                         const isCorrectChoice = item.correct_option?.trim().toUpperCase() === optLetter;
 
-                        let optClass = 'bg-slate-900/50 border-white/5 text-slate-300';
+                        let optClass = 'bg-white border-[#DCE9E1] text-[#16352A]';
                         if (isCorrectChoice) {
-                          optClass = 'bg-emerald-950/40 border-emerald-500/60 text-emerald-100 font-medium';
+                          optClass = 'bg-[#ECFDF5] border-[#86EFAC] text-[#16352A] font-semibold';
                         } else if (isStudentChoice && !item.is_correct) {
-                          optClass = 'bg-rose-950/40 border-rose-500/60 text-rose-200 line-through';
+                          optClass = 'bg-rose-50 border-rose-200 text-rose-800 line-through';
                         }
 
                         return (
                           <div
                             key={optIdx}
-                            className={`p-3 rounded-xl border flex items-start justify-between gap-3 text-xs ${optClass}`}
+                            className={`p-3.5 rounded-xl border flex items-start justify-between gap-3 text-xs ${optClass}`}
                           >
                             <div className="flex items-start gap-2.5">
                               <span
-                                className={`w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold shrink-0 ${
+                                className={`w-5 h-5 rounded-lg flex items-center justify-center text-[10px] font-bold shrink-0 ${
                                   isCorrectChoice
-                                    ? 'bg-emerald-500 text-slate-950'
+                                    ? 'bg-[#16A34A] text-white'
                                     : isStudentChoice
-                                    ? 'bg-rose-500 text-white'
-                                    : 'bg-white/10 text-slate-400'
+                                    ? 'bg-[#DC2626] text-white'
+                                    : 'bg-[#F1F5F3] text-[#527064]'
                                 }`}
                               >
                                 {optLetter}
@@ -461,12 +464,12 @@ export const GamesPage = () => {
 
                             {/* Badge */}
                             {isCorrectChoice && (
-                              <span className="text-[10px] font-bold text-emerald-400 shrink-0 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/30">
+                              <span className="text-[10px] font-bold text-[#16A34A] shrink-0 bg-white px-2 py-0.5 rounded-full border border-[#86EFAC]">
                                 Correct Solution
                               </span>
                             )}
                             {isStudentChoice && !isCorrectChoice && (
-                              <span className="text-[10px] font-bold text-rose-400 shrink-0 bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/30">
+                              <span className="text-[10px] font-bold text-[#DC2626] shrink-0 bg-white px-2 py-0.5 rounded-full border border-rose-300">
                                 Your Choice
                               </span>
                             )}
@@ -476,12 +479,12 @@ export const GamesPage = () => {
                     </div>
 
                     {/* Detailed Educational Rationale / Mistake Guidance */}
-                    <div className="p-4 rounded-xl bg-slate-900/70 border border-white/10 space-y-1.5">
-                      <div className="flex items-center gap-1.5 text-xs font-bold text-teal-400 uppercase tracking-wider">
-                        <Sparkles className="w-3.5 h-3.5 text-teal-400" />
+                    <div className="p-4 rounded-2xl bg-white border border-[#DCE9E1] space-y-1.5">
+                      <div className="flex items-center gap-1.5 text-xs font-bold text-[#7C3AED] uppercase tracking-wider">
+                        <Sparkles className="w-3.5 h-3.5 text-[#7C3AED]" />
                         Environmental Scientific Rationale & Impact
                       </div>
-                      <p className="text-xs text-slate-300 leading-relaxed">
+                      <p className="text-xs text-[#527064] leading-relaxed">
                         {item.explanation}
                       </p>
                     </div>
@@ -494,31 +497,31 @@ export const GamesPage = () => {
         /* ==========================================================
            ACTIVE 10-QUESTION GAMEPLAY STAGE
            ========================================================== */
-        <div className="glass-panel p-6 sm:p-8 space-y-6 border-teal-500/30">
+        <div className="bg-white rounded-3xl p-6 sm:p-8 space-y-6 border border-[#DDD6FE] shadow-sm">
           {/* Top Progress Ribbon */}
-          <div className="space-y-2">
+          <div className="space-y-3">
             <div className="flex items-center justify-between text-xs">
-              <span className="badge-tag bg-teal-500/10 text-teal-300 border border-teal-500/30">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-[#F5F3FF] text-[#7C3AED] border border-[#DDD6FE]">
                 {currentQuestion.topic_name} • {currentQuestion.difficulty.toUpperCase()} SCENARIO {currentIndex + 1} OF {questions.length}
               </span>
 
               <div className="flex items-center gap-3">
-                <span className="text-slate-400 font-medium">
+                <span className="text-[#527064] font-medium">
                   Current Score:{' '}
-                  <strong className="text-emerald-400">
+                  <strong className="text-[#16A34A]">
                     {correctCountSoFar}/{questions.length}
                   </strong>
                 </span>
-                <span className="badge-tag bg-amber-500/10 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                  <Award className="w-3 h-3 text-amber-400" /> +3 Pts / Decision
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-[#D97706] border border-amber-200">
+                  <Award className="w-3.5 h-3.5 text-[#D97706]" /> +3 Pts / Decision
                 </span>
               </div>
             </div>
 
             {/* 10-Step Visual Progress Bar */}
-            <div className="w-full bg-slate-900/80 rounded-full h-2 overflow-hidden border border-white/5">
+            <div className="w-full bg-[#E2ECE6] rounded-full h-2.5 overflow-hidden">
               <div
-                className="bg-gradient-to-r from-teal-500 to-emerald-400 h-full transition-all duration-300 rounded-full"
+                className="bg-gradient-to-r from-[#7C3AED] to-[#A855F7] h-full transition-all duration-300 rounded-full"
                 style={{
                   width: `${((currentIndex + (isAnswered ? 1 : 0)) / questions.length) * 100}%`,
                 }}
@@ -527,21 +530,21 @@ export const GamesPage = () => {
           </div>
 
           {/* Environmental Dilemma Prompt */}
-          <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-teal-950/40 to-slate-900 border border-teal-500/20 shadow-inner">
-            <h3 className="text-xs font-bold text-teal-400 uppercase tracking-wider mb-2 flex items-center gap-2">
-              <HelpCircle className="w-4 h-4 text-teal-400" />
+          <div className="p-6 rounded-2xl bg-gradient-to-br from-[#F5F3FF] to-[#EDE9FE] border border-[#DDD6FE]">
+            <h3 className="text-xs font-bold text-[#7C3AED] uppercase tracking-wider mb-2 flex items-center gap-2">
+              <HelpCircle className="w-4 h-4 text-[#7C3AED]" />
               The Environmental Dilemma #{currentIndex + 1}
             </h3>
-            <p className="text-sm sm:text-base font-medium text-slate-100 leading-relaxed">
+            <p className="text-sm sm:text-base font-semibold text-[#16352A] leading-relaxed">
               {currentQuestion.scenario_text}
             </p>
           </div>
 
           {/* Exactly 4 Choices: A, B, C, D */}
           <div className="space-y-3">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+            <p className="text-xs font-semibold text-[#527064] uppercase tracking-wider flex items-center justify-between">
               <span>Choose your response:</span>
-              <span className="text-[11px] text-slate-500 font-normal">
+              <span className="text-[11px] text-[#527064] font-normal">
                 {isAnswered ? 'Decision evaluated' : 'Select 1 of 4 options'}
               </span>
             </p>
@@ -553,20 +556,20 @@ export const GamesPage = () => {
                 const isCorrect = optionLetter.toUpperCase() === currentQuestion.correct_option.toUpperCase();
 
                 let cardStyle =
-                  'bg-slate-900/40 border-white/10 text-slate-300 hover:border-teal-500/40 hover:bg-slate-900/80';
-                let badgeStyle = 'bg-white/10 text-slate-400';
+                  'bg-white border-[#DCE9E1] text-[#16352A] hover:border-[#7C3AED] hover:bg-[#F5F3FF]/40 shadow-2xs';
+                let badgeStyle = 'bg-[#F1F5F3] text-[#527064]';
 
                 if (isAnswered) {
                   if (isCorrect) {
                     cardStyle =
-                      'bg-emerald-950/40 border-emerald-500 text-emerald-100 shadow-md shadow-emerald-500/15';
-                    badgeStyle = 'bg-emerald-500 text-slate-950';
+                      'bg-[#ECFDF5] border-[#16A34A] text-[#16352A] shadow-xs';
+                    badgeStyle = 'bg-[#16A34A] text-white';
                   } else if (isSelected && !isCorrect) {
                     cardStyle =
-                      'bg-rose-950/40 border-rose-500 text-rose-200 shadow-md shadow-rose-500/15';
-                    badgeStyle = 'bg-rose-500 text-white';
+                      'bg-[#FEF2F2] border-[#DC2626] text-[#DC2626] shadow-xs';
+                    badgeStyle = 'bg-[#DC2626] text-white';
                   } else {
-                    cardStyle = 'bg-slate-900/20 border-white/5 text-slate-500 opacity-60';
+                    cardStyle = 'bg-white border-[#E2ECE6] text-[#527064] opacity-50';
                   }
                 }
 
@@ -574,7 +577,7 @@ export const GamesPage = () => {
                   <div
                     key={idx}
                     onClick={() => handleOptionSelect(optionLetter)}
-                    className={`p-4 rounded-xl border transition duration-200 ${cardStyle} ${
+                    className={`p-4 rounded-2xl border transition-all duration-200 ${cardStyle} ${
                       isAnswered ? 'pointer-events-none' : 'cursor-pointer'
                     }`}
                   >
@@ -592,10 +595,10 @@ export const GamesPage = () => {
 
                       {/* State Icons */}
                       {isAnswered && isCorrect && (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-5 h-5 text-[#16A34A] shrink-0 mt-0.5" />
                       )}
                       {isAnswered && isSelected && !isCorrect && (
-                        <XCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+                        <XCircle className="w-5 h-5 text-[#DC2626] shrink-0 mt-0.5" />
                       )}
                     </div>
                   </div>
@@ -607,46 +610,46 @@ export const GamesPage = () => {
           {/* Immediate Precision Consequence & Mistake Review Card */}
           {isAnswered && (
             <div
-              className={`p-5 rounded-xl border transition animate-fade-in space-y-3 ${
+              className={`p-5 rounded-2xl border transition animate-fade-in space-y-3 ${
                 currentAnswer?.isCorrect
-                  ? 'bg-gradient-to-r from-emerald-950/40 via-teal-950/40 to-slate-900 border-emerald-500/40'
-                  : 'bg-gradient-to-r from-rose-950/40 via-slate-900 to-rose-950/30 border-rose-500/40'
+                  ? 'bg-[#F0FDF4] border-[#BBF7D0]'
+                  : 'bg-[#FEF2F2] border-[#FECACA]'
               }`}
             >
               <div className="flex items-center justify-between">
                 <span
-                  className={`badge-tag flex items-center gap-1.5 ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${
                     currentAnswer?.isCorrect
-                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                      : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                      ? 'bg-white text-[#16A34A] border-[#86EFAC]'
+                      : 'bg-white text-[#DC2626] border-rose-300'
                   }`}
                 >
                   {currentAnswer?.isCorrect ? (
                     <>
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A]" />
                       Optimal Sustainable Decision (+3 Pts)
                     </>
                   ) : (
                     <>
-                      <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
+                      <AlertTriangle className="w-3.5 h-3.5 text-[#DC2626]" />
                       Mistake Analysis & Correction
                     </>
                   )}
                 </span>
 
-                <span className="text-xs font-medium text-slate-400">
+                <span className="text-xs font-medium text-[#527064]">
                   Correct Answer:{' '}
-                  <strong className="text-emerald-400 font-bold">Option {currentQuestion.correct_option}</strong>
+                  <strong className="text-[#16A34A] font-bold">Option {currentQuestion.correct_option}</strong>
                 </span>
               </div>
 
               <div>
-                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">
+                <h4 className="text-xs font-bold text-[#16352A] uppercase tracking-wider mb-1">
                   {currentAnswer?.isCorrect
                     ? 'Environmental Impact Assessment'
                     : 'Why this decision was suboptimal:'}
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#527064] leading-relaxed">
                   {currentQuestion.explanation}
                 </p>
               </div>
@@ -656,7 +659,7 @@ export const GamesPage = () => {
                 <button
                   onClick={handleNextQuestion}
                   disabled={submittingRound}
-                  className="btn-primary py-2.5 px-6 text-xs flex items-center gap-1.5 shadow-lg shadow-teal-500/20"
+                  className="py-2.5 px-6 rounded-xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs transition"
                 >
                   {submittingRound
                     ? 'Computing Round Evaluation...'
@@ -671,10 +674,10 @@ export const GamesPage = () => {
         </div>
       ) : (
         /* Empty / No Scenarios Fallback */
-        <div className="glass-panel p-12 text-center space-y-4">
-          <HelpCircle className="w-10 h-10 text-slate-500 mx-auto" />
-          <h3 className="text-base font-semibold text-slate-300">No scenarios found</h3>
-          <p className="text-xs text-slate-500">Try switching difficulty or selecting a different subject.</p>
+        <div className="bg-white rounded-3xl p-12 text-center space-y-4 border border-[#DCE9E1]">
+          <HelpCircle className="w-10 h-10 text-[#527064] mx-auto" />
+          <h3 className="text-base font-semibold text-[#16352A]">No scenarios found</h3>
+          <p className="text-xs text-[#527064]">Try switching difficulty or selecting a different subject.</p>
           <button
             onClick={() => loadGameRound(selectedTopicId, difficulty)}
             className="btn-primary py-2 px-4 text-xs mx-auto"

@@ -33,18 +33,19 @@ export const App = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950">
-        <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
+      <div className="min-h-screen flex items-center justify-center bg-[#F5F9F6]">
+        <div className="w-8 h-8 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
     <ToastProvider>
-      <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-emerald-500 selection:text-white">
+      <div className="min-h-screen flex flex-col bg-[#F5F9F6] text-[#16352A] selection:bg-emerald-600 selection:text-white">
         <Navbar onOpenSimulator={() => setIsSimulatorOpen(true)} />
 
         <div className="flex-1 flex max-w-7xl w-full mx-auto">
+
           {isAuthenticated && <Sidebar />}
 
           <main className={`flex-1 p-4 sm:p-6 lg:p-8 ${isAuthenticated ? 'overflow-y-auto' : ''}`}>

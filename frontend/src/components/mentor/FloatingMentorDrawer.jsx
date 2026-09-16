@@ -73,11 +73,11 @@ export const FloatingMentorDrawer = () => {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-semibold text-xs shadow-xl shadow-emerald-900/40 hover:scale-105 transition-all duration-300 border border-emerald-400/40 group cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#7C3AED] text-white font-semibold text-xs shadow-lg shadow-purple-500/20 hover:scale-105 active:scale-95 transition-all duration-300 border border-purple-300/40 group cursor-pointer"
         >
           <div className="relative">
             <Bot className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+            <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
           </div>
           <span className="font-heading tracking-wide">Ask Eco Mentor</span>
         </button>
@@ -85,44 +85,44 @@ export const FloatingMentorDrawer = () => {
 
       {/* Floating Chat Drawer */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-96 max-w-[calc(100vw-2rem)] h-[480px] rounded-2xl glass-panel border-emerald-500/40 shadow-2xl flex flex-col overflow-hidden bg-slate-950/95 backdrop-blur-xl">
+        <div className="fixed bottom-6 right-6 z-50 w-96 max-w-[calc(100vw-2rem)] h-[490px] rounded-3xl bg-white border border-[#DCE9E1] shadow-2xl flex flex-col overflow-hidden animate-fade-in">
           {/* Header */}
-          <div className="p-3.5 border-b border-white/10 flex items-center justify-between bg-emerald-950/30">
+          <div className="p-3.5 border-b border-[#DCE9E1] flex items-center justify-between bg-gradient-to-r from-[#F5F3FF] to-[#EDE9FE]">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center text-slate-950">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#8B5CF6] to-[#7C3AED] flex items-center justify-center text-white shadow-xs">
                 <Bot className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-xs font-bold font-heading text-white flex items-center gap-1.5">
+                <h4 className="text-xs font-bold font-heading text-[#16352A] flex items-center gap-1.5">
                   EcoTwin AI Copilot
-                  <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                  <span className="text-[9px] px-2 py-0.5 rounded-full bg-purple-100 text-[#7C3AED] font-semibold border border-purple-200">
                     Active
                   </span>
                 </h4>
-                <p className="text-[10px] text-slate-400">Contextual In-App Guidance</p>
+                <p className="text-[10px] text-[#527064]">Contextual In-App Guidance</p>
               </div>
             </div>
 
             <button
               onClick={() => setIsOpen(false)}
-              className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition"
+              className="p-1.5 rounded-xl text-[#527064] hover:text-[#16352A] hover:bg-purple-200/50 transition"
             >
               <Minimize2 className="w-4 h-4" />
             </button>
           </div>
 
           {/* Messages Body */}
-          <div className="flex-1 p-3.5 overflow-y-auto space-y-3 text-xs">
+          <div className="flex-1 p-3.5 overflow-y-auto space-y-3 text-xs bg-[#F5F9F6]/50">
             {messages.length === 0 && (
-              <div className="p-3 rounded-xl bg-slate-900/60 border border-white/5 text-slate-300 space-y-2 text-[11px]">
-                <p className="font-medium text-emerald-400">🌱 Greetings, {user.name}!</p>
-                <p>
+              <div className="p-3.5 rounded-2xl bg-white border border-[#DCE9E1] text-[#16352A] space-y-2 text-[11px] shadow-xs">
+                <p className="font-semibold text-[#7C3AED]">🌱 Greetings, {user.name}!</p>
+                <p className="text-[#527064] leading-relaxed">
                   I'm your on-demand sustainability copilot. Ask me questions about concepts you're studying or advice on completing challenges.
                 </p>
                 {weakTopics.length > 0 && (
-                  <p className="text-amber-300">
+                  <div className="p-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-[10px]">
                     Focus hint: You currently have growth opportunities in <strong>{weakTopics[0]}</strong>.
-                  </p>
+                  </div>
                 )}
               </div>
             )}
@@ -130,20 +130,20 @@ export const FloatingMentorDrawer = () => {
             {messages.map((m) => (
               <React.Fragment key={m.id}>
                 <div className="flex justify-end">
-                  <div className="p-2.5 rounded-xl rounded-tr-none bg-emerald-600/30 border border-emerald-500/30 text-emerald-100 max-w-[80%]">
+                  <div className="p-3 rounded-2xl rounded-tr-none bg-[#7C3AED] text-white max-w-[82%] shadow-xs font-medium">
                     {m.message}
                   </div>
                 </div>
 
                 {m.response ? (
                   <div className="flex justify-start">
-                    <div className="p-2.5 rounded-xl rounded-tl-none bg-slate-900 border border-white/10 text-slate-200 max-w-[85%] whitespace-pre-line leading-relaxed text-[11px]">
+                    <div className="p-3 rounded-2xl rounded-tl-none bg-white border border-[#DCE9E1] text-[#16352A] max-w-[85%] whitespace-pre-line leading-relaxed text-[11px] shadow-xs">
                       {m.response}
                     </div>
                   </div>
                 ) : (
-                  <div className="text-[11px] text-slate-400 flex items-center gap-1.5 py-1">
-                    <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-spin" />
+                  <div className="text-[11px] text-[#527064] flex items-center gap-1.5 py-1">
+                    <Sparkles className="w-3.5 h-3.5 text-[#8B5CF6] animate-spin" />
                     Thinking...
                   </div>
                 )}
@@ -158,20 +158,20 @@ export const FloatingMentorDrawer = () => {
               e.preventDefault();
               handleSend();
             }}
-            className="p-2.5 border-t border-white/10 flex items-center gap-2 bg-slate-900/40"
+            className="p-2.5 border-t border-[#DCE9E1] flex items-center gap-2 bg-white"
           >
             <input
               type="text"
               value={inputMsg}
               onChange={(e) => setInputMsg(e.target.value)}
               placeholder="Ask a question..."
-              className="input-field text-xs py-2 px-3 flex-1"
+              className="input-field text-xs py-2 px-3 flex-1 bg-[#F5F9F6] border-[#DCE9E1] focus:bg-white"
               disabled={sending}
             />
             <button
               type="submit"
               disabled={sending || !inputMsg.trim()}
-              className="btn-primary py-2 px-3 text-xs"
+              className="px-3.5 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold text-xs shadow-xs disabled:opacity-40 transition-colors"
             >
               <Send className="w-3.5 h-3.5" />
             </button>

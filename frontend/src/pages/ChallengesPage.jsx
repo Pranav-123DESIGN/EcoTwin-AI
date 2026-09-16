@@ -75,40 +75,41 @@ export const ChallengesPage = () => {
   }
 
   return (
-    <div className="space-y-6 pb-12">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="space-y-6 pb-20 md:pb-12">
+      {/* Header Banner */}
+      <div className="p-6 rounded-3xl bg-gradient-to-r from-[#FEFCE8] to-[#FEF3C7] border border-[#FDE047] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-white flex items-center gap-3">
-            <span className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-              <Compass className="w-6 h-6" />
-            </span>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#CA8A04] border border-[#FACC15] mb-2 shadow-2xs">
+            <Flame className="w-3.5 h-3.5 text-[#CA8A04] fill-[#CA8A04]" />
+            <span>Consistency & Micro-Habits</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-[#16352A] flex items-center gap-2.5">
             Sustainability Quests & Micro-Actions
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-2xl">
-            Complete daily and weekly campus eco-missions to boost your Challenge Completion (<strong className="text-emerald-300">C</strong>) telemetry index and earn reward points.
+          <p className="text-xs sm:text-sm text-[#527064] mt-1 max-w-2xl">
+            Complete daily and weekly campus eco-missions to boost your Challenge Completion (<strong className="text-[#CA8A04]">C</strong>) telemetry index and earn reward points.
           </p>
         </div>
 
         {/* Quest Summary Badge */}
-        <div className="flex items-center gap-3 self-start md:self-auto bg-slate-900/80 border border-white/10 px-4 py-2.5 rounded-2xl shadow-inner">
+        <div className="flex items-center gap-3 self-start md:self-auto bg-white border border-[#FDE047] px-4 py-2.5 rounded-2xl shadow-2xs">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
+            <ShieldCheck className="w-5 h-5 text-[#16A34A]" />
             <div>
-              <span className="text-[10px] uppercase text-slate-400 font-bold tracking-wider block">Progress</span>
-              <span className="text-sm font-bold text-white font-heading">{completedCount}/{challenges.length} Done</span>
+              <span className="text-[10px] uppercase text-[#527064] font-bold tracking-wider block">Progress</span>
+              <span className="text-sm font-bold text-[#16352A] font-heading">{completedCount}/{challenges.length} Done</span>
             </div>
           </div>
-          <div className="h-6 w-px bg-white/10"></div>
+          <div className="h-6 w-px bg-[#DCE9E1]"></div>
           <div>
-            <span className="text-[10px] uppercase text-slate-400 font-bold tracking-wider block">Available</span>
-            <span className="text-sm font-bold text-amber-400 font-heading">+{totalPointsAvailable} pts</span>
+            <span className="text-[10px] uppercase text-[#527064] font-bold tracking-wider block">Available</span>
+            <span className="text-sm font-bold text-[#D97706] font-heading">+{totalPointsAvailable} pts</span>
           </div>
         </div>
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+      <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
         {[
           { key: 'all', label: 'All Quests' },
           { key: 'pending', label: 'Active Quests' },
@@ -122,10 +123,10 @@ export const ChallengesPage = () => {
               soundFx.playClick();
               setSelectedFilter(tab.key);
             }}
-            className={`px-3.5 py-1.5 rounded-xl font-medium transition whitespace-nowrap ${
+            className={`px-4 py-2 rounded-2xl font-semibold transition whitespace-nowrap shadow-2xs ${
               selectedFilter === tab.key
-                ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-semibold shadow-sm'
-                : 'text-slate-400 hover:text-white hover:bg-white/5 border border-transparent'
+                ? 'bg-[#CA8A04] text-white shadow-md shadow-yellow-500/20'
+                : 'bg-white text-[#527064] border border-[#DCE9E1] hover:border-[#CA8A04] hover:text-[#16352A]'
             }`}
           >
             {tab.label}
@@ -135,61 +136,61 @@ export const ChallengesPage = () => {
 
       {/* Challenge Cards Grid */}
       {filteredChallenges.length === 0 ? (
-        <div className="glass-panel p-12 text-center text-slate-400 text-xs space-y-2">
-          <CheckCircle2 className="w-8 h-8 text-emerald-400 mx-auto opacity-70" />
-          <p className="font-semibold text-slate-200">No quests found matching this filter.</p>
+        <div className="bg-white rounded-3xl p-12 text-center text-[#527064] text-xs space-y-2 border border-[#DCE9E1]">
+          <CheckCircle2 className="w-8 h-8 text-[#16A34A] mx-auto opacity-70" />
+          <p className="font-bold text-[#16352A]">No quests found matching this filter.</p>
           <p>Check back later or select another tab!</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {filteredChallenges.map((challenge) => (
             <div
               key={challenge.id}
-              className={`glass-panel p-6 flex flex-col justify-between transition-all duration-300 hover:border-emerald-500/30 ${
+              className={`bg-white rounded-3xl p-6 flex flex-col justify-between transition-all duration-300 border shadow-xs hover:shadow-md ${
                 challenge.completed
-                  ? 'border-emerald-500/30 bg-emerald-950/15 shadow-sm'
-                  : 'hover:shadow-lg hover:shadow-emerald-950/20'
+                  ? 'border-[#86EFAC] bg-gradient-to-b from-[#F0FDF4]/30 to-white'
+                  : 'border-[#DCE9E1]'
               }`}
             >
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between">
-                  <span className="badge-tag bg-white/5 text-slate-300 border border-white/10 font-medium">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#F5F9F6] text-[#16352A] border border-[#DCE9E1]">
                     {challenge.topic_name}
                   </span>
 
                   <div className="flex items-center gap-2">
-                    <span className="badge-tag bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 capitalize flex items-center gap-1">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FEFCE8] text-[#CA8A04] border border-[#FEF08A] capitalize">
                       <Calendar className="w-3 h-3" /> {challenge.frequency}
                     </span>
                     {challenge.completed && (
-                      <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 px-2 py-0.5 rounded-full">
+                      <span className="flex items-center gap-1 text-[11px] font-semibold text-[#16A34A] bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
                         <CheckCircle2 className="w-3 h-3" /> Done
                       </span>
                     )}
                   </div>
                 </div>
 
-                <h3 className="text-base font-bold font-heading text-white tracking-wide">
+                <h3 className="text-base font-bold font-heading text-[#16352A] tracking-wide">
                   {challenge.title}
                 </h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-[#527064] leading-relaxed">
                   {challenge.description}
                 </p>
               </div>
 
-              <div className="pt-4 mt-5 border-t border-white/5 flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-400 flex items-center gap-1.5">
-                  <Zap className="w-4 h-4 fill-amber-400 text-amber-400" />
+              <div className="pt-4 mt-5 border-t border-[#DCE9E1] flex items-center justify-between">
+                <span className="text-xs font-bold text-[#D97706] flex items-center gap-1.5">
+                  <Zap className="w-4 h-4 fill-[#D97706] text-[#D97706]" />
                   +{challenge.points_reward} Points Reward
                 </span>
 
                 <button
                   onClick={() => handleComplete(challenge)}
                   disabled={challenge.completed || completingId === challenge.id}
-                  className={`text-xs py-2 px-4 rounded-xl font-semibold transition flex items-center gap-1.5 shadow-sm ${
+                  className={`text-xs py-2 px-4 rounded-xl font-semibold transition flex items-center gap-1.5 shadow-xs ${
                     challenge.completed
-                      ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 cursor-default'
-                      : 'btn-primary bg-gradient-to-r from-emerald-500 to-teal-500 hover:brightness-110 active:scale-95'
+                      ? 'bg-emerald-50 text-[#16A34A] border border-emerald-200 cursor-default'
+                      : 'bg-[#CA8A04] hover:bg-[#A16207] text-white shadow-xs'
                   }`}
                 >
                   {challenge.completed ? (

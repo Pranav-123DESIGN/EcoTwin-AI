@@ -64,23 +64,24 @@ export const ClassWeakTopicsBar = ({ distribution = {}, totalStudents = 1 }) => 
         display: false,
       },
       tooltip: {
-        backgroundColor: 'rgba(15, 23, 42, 0.95)',
-        titleColor: '#fff',
-        bodyColor: '#cbd5e1',
-        borderColor: 'rgba(245, 158, 11, 0.4)',
+        backgroundColor: '#16352A',
+        titleColor: '#FFFFFF',
+        bodyColor: '#ECF5EF',
+        borderColor: '#DCE9E1',
         borderWidth: 1,
-        padding: 10,
+        padding: 12,
+        cornerRadius: 8,
       }
     },
     scales: {
       x: {
         grid: {
-          color: 'rgba(255, 255, 255, 0.05)',
+          color: 'rgba(22, 53, 42, 0.06)',
         },
         ticks: {
-          color: '#cbd5e1',
+          color: '#16352A',
           font: {
-            family: 'Outfit',
+            family: 'Plus Jakarta Sans, sans-serif',
             size: 11,
             weight: '600'
           }
@@ -88,10 +89,10 @@ export const ClassWeakTopicsBar = ({ distribution = {}, totalStudents = 1 }) => 
       },
       y: {
         grid: {
-          color: 'rgba(255, 255, 255, 0.05)',
+          color: 'rgba(22, 53, 42, 0.06)',
         },
         ticks: {
-          color: '#64748b',
+          color: '#527064',
           stepSize: 1,
           font: {
             size: 10

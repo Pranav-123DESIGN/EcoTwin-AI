@@ -78,36 +78,40 @@ export const DashboardPage = () => {
 
   return (
     <div className="space-y-6 pb-20 md:pb-12">
-      {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Top Banner Hero */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-3xl bg-gradient-to-r from-[#F0FDF4] to-[#DCFCE7] border border-[#BBF7D0] shadow-xs">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-white flex items-center gap-2">
-            Welcome back, {user?.name?.split(' ')[0]} 👋
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#16A34A] border border-[#86EFAC] mb-2 shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#16A34A]" />
+            <span>Digital Twin Online & Telemetry Active</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-[#16352A] flex items-center gap-2">
+            Welcome back, {user?.name?.split(' ')[0] || 'Pranav'} 🌱
           </h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs sm:text-sm text-[#527064] mt-1">
             Your Environmental Digital Twin is live and dynamically learning from your sustainability actions.
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             onClick={() => {
               soundFx.playTap();
               setIsSimulatorOpen(true);
             }}
-            className="btn-secondary text-xs py-2 px-3.5 flex items-center gap-1.5 border-teal-500/30 text-teal-300 hover:border-teal-400"
+            className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#F5F9F6] border border-[#86EFAC] text-[#16A34A] font-semibold text-xs flex items-center gap-1.5 shadow-xs transition-colors"
           >
-            <Sliders className="w-3.5 h-3.5 text-teal-400" />
+            <Sliders className="w-3.5 h-3.5 text-[#16A34A]" />
             <span>What-If Simulator</span>
           </button>
 
           <button
             onClick={handleManualRefresh}
             disabled={refreshing}
-            className="btn-secondary text-xs py-2 px-3 flex items-center gap-1.5"
+            className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-[#F5F9F6] border border-[#DCE9E1] text-[#16352A] font-semibold text-xs flex items-center gap-1.5 shadow-xs transition-colors"
             title="Refresh Digital Twin Telemetry"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 text-[#16A34A] ${refreshing ? 'animate-spin' : ''}`} />
             <span className="hidden sm:inline">Sync</span>
           </button>
         </div>
@@ -145,18 +149,18 @@ export const DashboardPage = () => {
       {/* Interactive Analytics & Fast Action Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left: 5-Topic Mastery Radar Chart */}
-        <div className="lg:col-span-7 glass-panel p-6 space-y-3">
-          <div className="flex items-center justify-between border-b border-white/5 pb-3">
+        <div className="lg:col-span-7 bg-white rounded-3xl p-6 border border-[#DCE9E1] shadow-xs space-y-4">
+          <div className="flex items-center justify-between border-b border-[#DCE9E1] pb-3">
             <div>
-              <h3 className="text-sm font-bold font-heading text-white flex items-center gap-2">
-                <RadarIcon className="w-4 h-4 text-emerald-400" />
+              <h3 className="text-sm font-bold font-heading text-[#16352A] flex items-center gap-2">
+                <RadarIcon className="w-4 h-4 text-[#16A34A]" />
                 5-Topic Mastery Radar (K)
               </h3>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-[#527064] mt-0.5">
                 Multi-dimensional proficiency mapped against the 75% benchmark
               </p>
             </div>
-            <span className="text-[11px] font-semibold text-emerald-400">
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-[#ECFDF5] text-[#16A34A] border border-[#A7F3D0]">
               Avg K: {Math.round(Object.values(knowledge).reduce((a, b) => a + b, 0) / Math.max(1, Object.keys(knowledge).length))}%
             </span>
           </div>
@@ -172,49 +176,49 @@ export const DashboardPage = () => {
           />
 
           {/* Quick Action Grid */}
-          <div className="glass-panel p-5">
-            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">
+          <div className="bg-white rounded-3xl p-5 border border-[#DCE9E1] shadow-xs">
+            <h3 className="text-xs font-bold text-[#527064] uppercase tracking-wider mb-3">
               Fast Track Learning
             </h3>
             <div className="grid grid-cols-2 gap-2.5">
               <Link
                 to="/learn"
                 onClick={() => soundFx.playTap()}
-                className="p-3.5 rounded-xl bg-slate-900/60 border border-white/5 hover:border-emerald-500/30 hover:bg-emerald-950/20 transition group text-left"
+                className="p-3.5 rounded-2xl bg-[#F0F9FF] border border-[#BAE6FD] hover:border-[#0284C7] hover:shadow-xs transition group text-left"
               >
-                <BookOpen className="w-4 h-4 text-emerald-400 mb-1.5 group-hover:scale-110 transition-transform" />
-                <p className="text-xs font-bold text-slate-200">Modules</p>
-                <p className="text-[10px] text-slate-500">5 Curriculums</p>
+                <BookOpen className="w-4 h-4 text-[#0284C7] mb-1.5 group-hover:scale-110 transition-transform" />
+                <p className="text-xs font-bold text-[#16352A]">Modules</p>
+                <p className="text-[10px] text-[#527064]">5 Curriculums</p>
               </Link>
 
               <Link
                 to="/games"
                 onClick={() => soundFx.playTap()}
-                className="p-3.5 rounded-xl bg-slate-900/60 border border-white/5 hover:border-teal-500/30 hover:bg-teal-950/20 transition group text-left"
+                className="p-3.5 rounded-2xl bg-[#F5F3FF] border border-[#DDD6FE] hover:border-[#7C3AED] hover:shadow-xs transition group text-left"
               >
-                <Gamepad2 className="w-4 h-4 text-teal-400 mb-1.5 group-hover:scale-110 transition-transform" />
-                <p className="text-xs font-bold text-slate-200">Scenarios</p>
-                <p className="text-[10px] text-slate-500">Decision Sandbox</p>
+                <Gamepad2 className="w-4 h-4 text-[#7C3AED] mb-1.5 group-hover:scale-110 transition-transform" />
+                <p className="text-xs font-bold text-[#16352A]">Scenarios</p>
+                <p className="text-[10px] text-[#527064]">Decision Sandbox</p>
               </Link>
 
               <Link
                 to="/quiz"
                 onClick={() => soundFx.playTap()}
-                className="p-3.5 rounded-xl bg-slate-900/60 border border-white/5 hover:border-cyan-500/30 hover:bg-cyan-950/20 transition group text-left"
+                className="p-3.5 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] hover:border-[#D97706] hover:shadow-xs transition group text-left"
               >
-                <HelpCircle className="w-4 h-4 text-cyan-400 mb-1.5 group-hover:scale-110 transition-transform" />
-                <p className="text-xs font-bold text-slate-200">AI Quiz</p>
-                <p className="text-[10px] text-slate-500">Adaptive Test</p>
+                <HelpCircle className="w-4 h-4 text-[#D97706] mb-1.5 group-hover:scale-110 transition-transform" />
+                <p className="text-xs font-bold text-[#16352A]">AI Quiz</p>
+                <p className="text-[10px] text-[#527064]">Adaptive Test</p>
               </Link>
 
               <Link
                 to="/activities"
                 onClick={() => soundFx.playTap()}
-                className="p-3.5 rounded-xl bg-slate-900/60 border border-white/5 hover:border-amber-500/30 hover:bg-amber-950/20 transition group text-left"
+                className="p-3.5 rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] hover:border-[#059669] hover:shadow-xs transition group text-left"
               >
-                <Camera className="w-4 h-4 text-amber-400 mb-1.5 group-hover:scale-110 transition-transform" />
-                <p className="text-xs font-bold text-slate-200">Real Action</p>
-                <p className="text-[10px] text-slate-500">Upload Proof</p>
+                <Camera className="w-4 h-4 text-[#059669] mb-1.5 group-hover:scale-110 transition-transform" />
+                <p className="text-xs font-bold text-[#16352A]">Real Action</p>
+                <p className="text-[10px] text-[#527064]">Upload Proof</p>
               </Link>
             </div>
           </div>
@@ -222,24 +226,24 @@ export const DashboardPage = () => {
       </div>
 
       {/* Topic Mastery Distribution Pills */}
-      <div className="glass-panel p-6">
+      <div className="bg-white rounded-3xl p-6 border border-[#DCE9E1] shadow-xs">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-sm font-bold font-heading text-white">
+            <h3 className="text-sm font-bold font-heading text-[#16352A]">
               Domain Telemetry Breakdown
             </h3>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#527064]">
               Live proficiency tracked across all 5 core environmental dimensions
             </p>
           </div>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs">
             {weakTopics.length > 0 ? (
-              <span className="text-amber-400 font-medium flex items-center gap-1">
+              <span className="text-[#D97706] font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200">
                 <AlertTriangle className="w-3.5 h-3.5" />
                 {weakTopics.length} Focus Area{weakTopics.length > 1 ? 's' : ''} Identified
               </span>
             ) : (
-              <span className="text-emerald-400 font-medium flex items-center gap-1">
+              <span className="text-[#16A34A] font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 Balanced Mastery!
               </span>
@@ -254,39 +258,39 @@ export const DashboardPage = () => {
             return (
               <div
                 key={topicName}
-                className={`p-3.5 rounded-xl border transition ${
+                className={`p-4 rounded-2xl border transition ${
                   isWeak
-                    ? 'bg-amber-950/25 border-amber-500/40 shadow-glow-amber'
+                    ? 'bg-[#FFFBEB] border-[#FDE68A]'
                     : isStrong
-                    ? 'bg-emerald-950/25 border-emerald-500/40 shadow-glow-emerald'
-                    : 'bg-slate-900/40 border-white/5'
+                    ? 'bg-[#F0FDF4] border-[#BBF7D0]'
+                    : 'bg-[#F8FAF9] border-[#DCE9E1]'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs mb-2">
-                  <span className="font-semibold text-slate-200 truncate">{topicName}</span>
+                  <span className="font-semibold text-[#16352A] truncate">{topicName}</span>
                   <span
                     className={`font-bold ${
-                      isWeak ? 'text-amber-400' : isStrong ? 'text-emerald-400' : 'text-teal-400'
+                      isWeak ? 'text-[#D97706]' : isStrong ? 'text-[#16A34A]' : 'text-[#0284C7]'
                     }`}
                   >
                     {scoreVal}%
                   </span>
                 </div>
 
-                <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden mb-2">
+                <div className="h-2 w-full bg-[#E2ECE6] rounded-full overflow-hidden mb-2">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       isWeak
-                        ? 'bg-amber-500'
+                        ? 'bg-[#D97706]'
                         : isStrong
-                        ? 'bg-emerald-500'
-                        : 'bg-teal-500'
+                        ? 'bg-[#16A34A]'
+                        : 'bg-[#0284C7]'
                     }`}
                     style={{ width: `${scoreVal}%` }}
                   ></div>
                 </div>
 
-                <p className="text-[10px] text-slate-400 capitalize">
+                <p className="text-[10px] text-[#527064] capitalize">
                   {isWeak ? '⚠️ Focus needed (<50%)' : isStrong ? '🌟 Mastered (≥75%)' : '📈 Intermediate (50-75%)'}
                 </p>
               </div>
@@ -296,16 +300,16 @@ export const DashboardPage = () => {
       </div>
 
       {/* Badges Overview Section */}
-      <div className="glass-panel p-6">
+      <div className="bg-white rounded-3xl p-6 border border-[#DCE9E1] shadow-xs">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-sm font-bold font-heading text-white">Earned Badges & Quests</h3>
-            <p className="text-xs text-slate-400">Gamified milestones evaluated by the decision engine</p>
+            <h3 className="text-sm font-bold font-heading text-[#16352A]">Earned Badges & Quests</h3>
+            <p className="text-xs text-[#527064]">Gamified milestones evaluated by the decision engine</p>
           </div>
           <Link
             to="/profile"
             onClick={() => soundFx.playTap()}
-            className="text-xs text-emerald-400 font-semibold hover:underline"
+            className="text-xs text-[#16A34A] font-semibold hover:underline"
           >
             View All Badges →
           </Link>

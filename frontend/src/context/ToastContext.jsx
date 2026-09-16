@@ -45,41 +45,40 @@ export const ToastProvider = ({ children }) => {
       {/* Toast floating container */}
       <div className="fixed top-20 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
         {toasts.map((t) => {
-          let icon = <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />;
-          let border = 'border-emerald-500/40 bg-emerald-950/80 shadow-glow-emerald';
+          let icon = <div className="p-1.5 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200"><CheckCircle2 className="w-4 h-4" /></div>;
+          let accent = 'border-emerald-200';
 
           if (t.type === 'points') {
-            icon = <Zap className="w-5 h-5 text-amber-400 fill-amber-400/40 shrink-0" />;
-            border = 'border-amber-500/40 bg-slate-900/90 shadow-glow-amber';
+            icon = <div className="p-1.5 rounded-xl bg-amber-50 text-amber-600 border border-amber-200"><Zap className="w-4 h-4 fill-amber-500 text-amber-500" /></div>;
+            accent = 'border-amber-200';
           } else if (t.type === 'badge') {
-            icon = <Award className="w-5 h-5 text-purple-400 shrink-0" />;
-            border = 'border-purple-500/50 bg-slate-900/90 shadow-lg shadow-purple-500/20';
+            icon = <div className="p-1.5 rounded-xl bg-purple-50 text-purple-600 border border-purple-200"><Award className="w-4 h-4" /></div>;
+            accent = 'border-purple-200';
           } else if (t.type === 'info') {
-            icon = <Info className="w-5 h-5 text-cyan-400 shrink-0" />;
-            border = 'border-cyan-500/40 bg-slate-900/90 shadow-glow-cyan';
+            icon = <div className="p-1.5 rounded-xl bg-sky-50 text-sky-600 border border-sky-200"><Info className="w-4 h-4" /></div>;
+            accent = 'border-sky-200';
           } else if (t.type === 'error') {
-            icon = <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />;
-            border = 'border-rose-500/40 bg-slate-900/90 shadow-lg shadow-rose-500/20';
+            icon = <div className="p-1.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-200"><AlertCircle className="w-4 h-4" /></div>;
+            accent = 'border-rose-200';
           }
-
 
           return (
             <div
               key={t.id}
-              className={`pointer-events-auto p-4 rounded-xl border backdrop-blur-md flex items-start gap-3 transition-all duration-300 transform translate-y-0 text-white ${border}`}
+              className={`pointer-events-auto p-4 rounded-2xl bg-white border ${accent} shadow-[0_10px_30px_rgba(20,80,50,0.12)] flex items-start gap-3 transition-all duration-300 text-[#16352A] animate-fade-in`}
             >
               {icon}
               <div className="flex-1 min-w-0">
-                <h4 className="text-xs font-bold font-heading">{t.title}</h4>
+                <h4 className="text-xs font-bold font-heading text-[#16352A]">{t.title}</h4>
                 {t.message && (
-                  <p className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
+                  <p className="text-[11px] text-[#527064] mt-0.5 leading-relaxed font-medium">
                     {t.message}
                   </p>
                 )}
               </div>
               <button
                 onClick={() => removeToast(t.id)}
-                className="text-slate-400 hover:text-white transition p-0.5"
+                className="text-[#527064] hover:text-[#16352A] transition p-1 rounded-lg hover:bg-[#F5F9F6]"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
