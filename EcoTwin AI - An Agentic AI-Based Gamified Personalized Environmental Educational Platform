@@ -1,0 +1,317 @@
+# EcoTwin AI
+### An Agentic AI-Based Gamified Personalized Environmental Education Platform
+
+## 1. Project Overview
+
+EcoTwin AI is an intelligent, gamified environmental education platform designed to transform traditional environmental learning into an interactive, personalized, and engaging experience.
+
+The platform integrates Artificial Intelligence (AI), Digital Twin technology, and Gamification to help learners understand environmental concepts through interactive educational activities, games, challenges, and personalized learning experiences.
+
+It provides dedicated interfaces for students and teachers. Students can explore environmental learning modules, participate in educational activities, and track their progress, while teachers can monitor student engagement and review learning performance.
+
+The primary objective is to promote environmental awareness and make environmental education more accessible, interactive, and effective through modern web technologies.
+
+## 2. Problem Statement
+
+Traditional environmental education often depends on theoretical teaching methods, which may not provide sufficient interaction, practical understanding, or personalized learning experiences.
+
+The major challenges include:
+
+- Limited student engagement in environmental education.
+- Lack of personalized learning experiences.
+- Difficulty connecting theoretical concepts with practical environmental applications.
+- Limited availability of interactive educational games and activities.
+- Challenges in monitoring individual student engagement and learning progress.
+
+## 3. Proposed Solution
+
+EcoTwin AI addresses these challenges through an integrated web-based learning platform combining AI-assisted educational functionality, Digital Twin technology, and gamification.
+
+The proposed solution provides:
+
+- **AI-Assisted Learning:** Integrates Google Gemini API to support intelligent educational interactions.
+- **Digital Twin-Based Education:** Uses digital twin representations to support interactive environmental learning.
+- **Gamification:** Introduces educational games, challenges, and interactive activities to improve engagement.
+- **Personalized Learning:** Provides learning experiences based on student activities and progress.
+- **Progress Monitoring:** Enables students and teachers to review learning activities and performance.
+
+## 4. Key Features
+
+### 4.1 Student Authentication and Dashboard
+- Secure student login and authentication.
+- Personalized student dashboard.
+- Access to environmental learning modules.
+- Monitoring of learning activities and progress.
+
+### 4.2 Teacher Authentication and Dashboard
+- Dedicated teacher authentication.
+- Teacher dashboard for monitoring student activities.
+- Access to student learning information.
+- Review of student engagement and performance.
+
+### 4.3 Personalized Environmental Learning
+- Interactive environmental learning modules.
+- Personalized educational experiences.
+- Activities designed to improve environmental awareness.
+- Learning experiences based on student participation.
+
+### 4.4 Digital Twin-Based Learning
+- Digital twin representations for environmental education.
+- Interactive visualization of environmental concepts.
+- Support for understanding environmental conditions and their impact.
+
+### 4.5 Gamified Learning System
+- Interactive educational games.
+- Environmental challenges and activities.
+- Game-based learning experiences.
+- Engagement-oriented learning functionality.
+
+### 4.6 AI Integration
+- Google Gemini API integration.
+- AI-assisted educational interactions.
+- Intelligent support for environmental learning activities.
+
+### 4.7 Learning Progress Tracking
+- Student activity monitoring.
+- Learning progress information.
+- Performance and engagement review.
+
+## 5. Technology Stack
+
+### Frontend Development
+| Technology | Purpose |
+|---|---|
+| React.js | Component-based user interface development |
+| Vite | Frontend development and build tool |
+| HTML5 | Web page structure |
+| CSS3 | Styling and responsive interface design |
+| JavaScript | Frontend functionality and interactions |
+
+### Backend Development
+| Technology | Purpose |
+|---|---|
+| Python | Backend application development |
+| FastAPI | REST API development |
+| JWT | Token-based authentication |
+| SQLAlchemy | Database interaction and ORM |
+
+### Database
+| Technology | Purpose |
+|---|---|
+| SQLite | Application data storage |
+| MySQL | Alternative database support |
+
+### Artificial Intelligence
+| Technology | Purpose |
+|---|---|
+| Google Gemini API | AI-assisted educational functionality |
+
+### Development Tools
+- Antigravity IDE
+- Visual Studio Code
+- Git
+- GitHub
+- Swagger UI
+
+## 6. System Architecture
+
+EcoTwin AI follows a frontend-backend architecture consisting of four major layers.
+
+### 6.1 Presentation Layer
+Developed using React.js and Vite.
+
+Responsibilities:
+- Provides student and teacher interfaces.
+- Displays dashboards and learning activities.
+- Handles user interactions.
+- Communicates with backend APIs.
+
+### 6.2 Application Layer
+Developed using Python and FastAPI.
+
+Responsibilities:
+- Handles application business logic.
+- Processes API requests.
+- Manages authentication.
+- Handles learning activities, games, and progress-related operations.
+
+### 6.3 Database Layer
+Implemented using SQLAlchemy ORM with SQLite and MySQL support.
+
+Responsibilities:
+- Stores application data.
+- Manages user information.
+- Handles learning-related records.
+- Supports database operations.
+
+### 6.4 AI Integration Layer
+Integrated with Google Gemini API.
+
+Responsibilities:
+- Supports AI-assisted educational interactions.
+- Provides AI-related functionality within the platform.
+
+## 7. Application Workflow
+
+1. Users access the platform through the web application.
+2. Students and teachers log in using their respective credentials.
+3. Students access their personalized learning dashboard.
+4. Students explore environmental learning modules and activities.
+5. Students participate in educational games and challenges.
+6. The frontend communicates with backend services through REST APIs.
+7. FastAPI processes application requests and executes the required operations.
+8. Application information is stored and retrieved through the database layer.
+9. Gemini API integration supports relevant AI-assisted educational interactions.
+10. Students and teachers can review learning activities and progress through their respective dashboards.
+
+## 8. Project Structure
+
+```text
+EcoTwin-AI/
+│
+├── backend/
+│   ├── app/
+│   │   ├── core/
+│   │   ├── models/
+│   │   └── routers/
+│   └── requirements.txt
+│
+├── frontend/
+│   └── React Application
+│
+├── docs/
+│   └── Project Documentation
+│
+├── report_evidence/
+│   ├── screenshots/
+│   └── technical_audit/
+│
+├── .gitignore
+├── start_project.ps1
+├── test_learning_modules_e2e.py
+└── README.md
+```
+
+## 9. Installation and Setup
+
+### Prerequisites
+
+Ensure the following software is installed:
+
+- Python
+- Node.js
+- npm
+- Git
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Pranav-123DESIGN/EcoTwin-AI.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd EcoTwin-AI
+```
+
+### Step 3: Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a Python virtual environment:
+
+```bash
+python -m venv venv
+```
+
+Activate the virtual environment on Windows:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure the required environment variables and API credentials locally.
+
+### Step 4: Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+### Step 5: Run the Application
+
+Start the backend and frontend using the project's configured startup commands.
+
+Refer to the project configuration and documentation for the exact execution instructions.
+
+## 10. Project Objectives
+
+- Promote environmental awareness through interactive digital education.
+- Improve student engagement through gamification.
+- Provide AI-assisted personalized learning experiences.
+- Introduce Digital Twin technology into environmental education.
+- Encourage participation through educational games and challenges.
+- Support teachers in monitoring student learning activities.
+
+## 11. Future Enhancements
+
+- Integration of additional environmental datasets.
+- Advanced environmental analytics and visualization.
+- Enhanced AI-powered personalized recommendations.
+- Additional environmental simulations.
+- Advanced student performance analytics.
+- Expanded educational games and interactive challenges.
+
+## 12. Technical Highlights
+
+The project demonstrates practical implementation of:
+
+- Full-stack web application development.
+- React.js-based frontend development.
+- Python and FastAPI backend development.
+- REST API integration.
+- JWT-based authentication.
+- Relational database management.
+- SQLAlchemy ORM integration.
+- Google Gemini API integration.
+- Gamification-based educational functionality.
+- Digital Twin-based environmental learning.
+- Git and GitHub-based version control.
+
+## 13. Project Information
+
+| Category | Details |
+|---|---|
+| Project Name | EcoTwin AI |
+| Domain | Environmental Education |
+| Project Type | AI-Integrated Full-Stack Web Application |
+| Frontend | React.js, Vite, JavaScript |
+| Backend | Python, FastAPI |
+| Database | SQLite / MySQL |
+| AI Integration | Google Gemini API |
+| Authentication | JWT |
+| ORM | SQLAlchemy |
+| Version Control | Git and GitHub |
+
+---
+
+**EcoTwin AI — Transforming Environmental Education Through Intelligent, Interactive, and Personalized Learning.**
