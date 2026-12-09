@@ -11,11 +11,16 @@ from app.core.security import get_current_user
 
 router = APIRouter(tags=["Gamification"])
 
+from app.services.gamification_service import gamification_service
+
 @router.get("/badges/me", response_model=List[BadgeOut])
 def get_my_badges(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
+    if current_user.role == "student":
+        gamification_service.evaluate_badges(db, current_user.id)
+        
     all_badges = db.query(Badge).all()
     student_badges = db.query(StudentBadge).filter(StudentBadge.student_id == current_user.id).all()
     earned_map = {sb.badge_id: sb.earned_at for sb in student_badges}

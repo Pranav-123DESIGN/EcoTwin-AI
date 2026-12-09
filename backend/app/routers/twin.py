@@ -11,6 +11,8 @@ from app.services.decision_engine import decision_engine
 
 router = APIRouter(prefix="/twin", tags=["Digital Twin"])
 
+from app.services.scoring_service import scoring_service
+
 @router.get("/me", response_model=DigitalTwinOut)
 def get_student_twin(current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     if current_user.role != "student":
@@ -18,7 +20,35 @@ def get_student_twin(current_user: User = Depends(get_current_user), db: Session
     twin = db.query(DigitalTwin).filter(DigitalTwin.student_id == current_user.id).first()
     if not twin:
         raise HTTPException(status_code=404, detail="Digital twin record not found")
-    return twin
+        
+    # Calculate exact live component breakdown
+    k_score, _ = scoring_service.calculate_knowledge_component(db, current_user.id, twin)
+    g_score = scoring_service.calculate_game_component(db, current_user.id)
+    c_score = scoring_service.calculate_challenge_component(db, current_user.id)
+    r_score = scoring_service.calculate_real_activity_component(db, current_user.id)
+    s_score = scoring_service.calculate_consistency_component(db, current_user.id)
+    
+    twin_dict = {
+        "id": twin.id,
+        "student_id": twin.student_id,
+        "interests": twin.interests or [],
+        "knowledge_json": twin.knowledge_json or {},
+        "engagement_score": twin.engagement_score or 0.0,
+        "consistency_score": twin.consistency_score or 0.0,
+        "eco_impact_score": twin.eco_impact_score or 0.0,
+        "weak_topics": twin.weak_topics or [],
+        "strong_topics": twin.strong_topics or [],
+        "points": twin.points or 0,
+        "level": twin.level or 1,
+        "k_score": k_score,
+        "g_score": g_score,
+        "c_score": c_score,
+        "r_score": r_score,
+        "s_score": s_score,
+        "last_active_at": twin.last_active_at,
+        "updated_at": twin.updated_at
+    }
+    return twin_dict
 
 @router.put("/interests", response_model=DigitalTwinOut)
 def update_interests(

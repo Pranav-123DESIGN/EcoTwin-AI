@@ -73,12 +73,34 @@ def register(user_in: UserRegister, db: Session = Depends(get_db)):
     }
 
 from sqlalchemy import func
+from fastapi import Request
 
 @router.post("/login", response_model=Token)
-def login(login_in: UserLogin, db: Session = Depends(get_db)):
-    clean_email = login_in.email.strip().lower()
+async def login(request: Request, db: Session = Depends(get_db)):
+    content_type = request.headers.get("content-type", "")
+    if "application/x-www-form-urlencoded" in content_type:
+        form = await request.form()
+        raw_email = form.get("username") or form.get("email") or ""
+        raw_password = form.get("password") or ""
+    else:
+        try:
+            body = await request.json()
+        except Exception:
+            body = {}
+        raw_email = body.get("email") or body.get("username") or ""
+        raw_password = body.get("password") or ""
+
+    clean_email = str(raw_email).strip().lower()
+    clean_password = str(raw_password).strip()
+
+    if not clean_email or not clean_password:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Email and password are required"
+        )
+
     user = db.query(User).filter(func.lower(User.email) == clean_email).first()
-    if not user or not verify_password(login_in.password.strip(), user.password_hash):
+    if not user or not verify_password(clean_password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password",

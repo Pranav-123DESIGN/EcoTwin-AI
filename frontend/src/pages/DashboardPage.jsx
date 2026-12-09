@@ -27,6 +27,7 @@ import {
 export const DashboardPage = () => {
   const { user, digitalTwin, refreshTwin } = useAuth();
   const toast = useToast();
+  const [twinData, setTwinData] = useState(digitalTwin);
   const [recommendation, setRecommendation] = useState(null);
   const [badges, setBadges] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -35,13 +36,14 @@ export const DashboardPage = () => {
 
   const fetchDashboardData = async () => {
     try {
-      const [recRes, badgesRes] = await Promise.all([
-        twinApi.getRecommendation(),
-        gamificationApi.getBadges(),
+      const [recRes, badgesRes, freshTwin] = await Promise.all([
+        twinApi.getRecommendation().catch(() => ({ data: null })),
+        gamificationApi.getBadges().catch(() => ({ data: [] })),
+        refreshTwin(),
       ]);
-      setRecommendation(recRes.data);
-      setBadges(badgesRes.data);
-      await refreshTwin();
+      if (recRes?.data) setRecommendation(recRes.data);
+      if (badgesRes?.data) setBadges(badgesRes.data);
+      if (freshTwin) setTwinData(freshTwin);
     } catch (err) {
       console.error('Error fetching dashboard data:', err);
     } finally {
@@ -53,6 +55,12 @@ export const DashboardPage = () => {
   useEffect(() => {
     fetchDashboardData();
   }, []);
+
+  useEffect(() => {
+    if (digitalTwin) {
+      setTwinData(digitalTwin);
+    }
+  }, [digitalTwin]);
 
   const handleManualRefresh = async () => {
     soundFx.playTap();
@@ -72,9 +80,16 @@ export const DashboardPage = () => {
     );
   }
 
-  const knowledge = digitalTwin?.knowledge_json || {};
-  const weakTopics = digitalTwin?.weak_topics || [];
-  const strongTopics = digitalTwin?.strong_topics || [];
+  const activeTwin = twinData || digitalTwin;
+  const knowledge = activeTwin?.knowledge_json || {};
+  const weakTopics = activeTwin?.weak_topics || [];
+  const strongTopics = activeTwin?.strong_topics || [];
+
+  const knowledgeScores = Object.values(knowledge);
+  const masteryRange = knowledgeScores.length > 0 
+    ? Math.max(...knowledgeScores) - Math.min(...knowledgeScores) 
+    : 0;
+  const isMasteryBalanced = masteryRange <= 25 && weakTopics.length === 0;
 
   return (
     <div className="space-y-6 pb-20 md:pb-12">
@@ -126,8 +141,9 @@ export const DashboardPage = () => {
         <div className="lg:col-span-4 flex">
           <div className="w-full">
             <TwinBiosphereAvatar
-              level={digitalTwin?.level || 1}
-              ecoScore={digitalTwin?.eco_impact_score || 50}
+              level={activeTwin?.level || 1}
+              ecoScore={activeTwin?.eco_impact_score || 50}
+              score={activeTwin?.eco_impact_score}
               name={user?.name}
             />
           </div>
@@ -137,10 +153,15 @@ export const DashboardPage = () => {
         <div className="lg:col-span-8 flex">
           <div className="w-full">
             <EcoImpactGauge
-              score={digitalTwin?.eco_impact_score || 0}
+              score={activeTwin?.eco_impact_score || 0}
               knowledge={knowledge}
-              consistency={digitalTwin?.consistency_score || 50}
-              engagement={digitalTwin?.engagement_score || 0}
+              consistency={activeTwin?.consistency_score || 50}
+              engagement={activeTwin?.engagement_score || 0}
+              kScore={activeTwin?.k_score}
+              gScore={activeTwin?.g_score}
+              cScore={activeTwin?.c_score}
+              rScore={activeTwin?.r_score}
+              sScore={activeTwin?.s_score || activeTwin?.consistency_score}
             />
           </div>
         </div>
@@ -237,15 +258,15 @@ export const DashboardPage = () => {
             </p>
           </div>
           <span className="text-xs">
-            {weakTopics.length > 0 ? (
+            {!isMasteryBalanced ? (
               <span className="text-[#D97706] font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200">
                 <AlertTriangle className="w-3.5 h-3.5" />
-                {weakTopics.length} Focus Area{weakTopics.length > 1 ? 's' : ''} Identified
+                Focus Needed (Spread: {masteryRange}%)
               </span>
             ) : (
               <span className="text-[#16A34A] font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                Balanced Mastery!
+                Balanced Mastery! (Spread: {masteryRange}%)
               </span>
             )}
           </span>
@@ -315,7 +336,7 @@ export const DashboardPage = () => {
           </Link>
         </div>
 
-        <BadgeGrid badges={badges.slice(0, 4)} />
+        <BadgeGrid badges={badges.slice(0, 4)} knowledge={knowledge} />
       </div>
 
       {/* What-If Simulator Sandbox Modal */}

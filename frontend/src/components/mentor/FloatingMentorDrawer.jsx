@@ -11,13 +11,11 @@ export const FloatingMentorDrawer = () => {
   const [sending, setSending] = useState(false);
   const messagesEndRef = useRef(null);
 
-  // Only render for authenticated students
-  if (!user || user.role !== 'student') return null;
-
+  const isStudent = user?.role === 'student';
   const weakTopics = digitalTwin?.weak_topics || [];
 
   useEffect(() => {
-    if (isOpen && messages.length === 0) {
+    if (isStudent && isOpen && messages.length === 0) {
       const fetchHistory = async () => {
         try {
           const res = await mentorApi.getHistory();
@@ -26,13 +24,16 @@ export const FloatingMentorDrawer = () => {
       };
       fetchHistory();
     }
-  }, [isOpen]);
+  }, [isStudent, isOpen, messages.length]);
 
   useEffect(() => {
-    if (isOpen) {
+    if (isStudent && isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages, sending, isOpen]);
+  }, [isStudent, messages, sending, isOpen]);
+
+  // Only render for authenticated students
+  if (!isStudent) return null;
 
   const handleSend = async (customPrompt) => {
     const text = customPrompt || inputMsg;

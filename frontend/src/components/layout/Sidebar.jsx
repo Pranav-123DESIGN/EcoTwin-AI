@@ -23,7 +23,7 @@ export const Sidebar = () => {
 
   const studentLinks = [
     { 
-      to: '/dashboard', 
+      to: '/student/dashboard', 
       label: 'Twin Dashboard', 
       icon: LayoutDashboard,
       activeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 shadow-xs'

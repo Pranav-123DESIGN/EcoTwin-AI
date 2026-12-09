@@ -17,14 +17,10 @@ export const TeacherLoginPage = () => {
     setError('');
     setLoading(true);
     try {
-      const user = await login(email, password);
-      if (user.role === 'teacher') {
-        navigate('/teacher/dashboard');
-      } else {
-        navigate('/dashboard');
-      }
+      await login(email, password, 'teacher');
+      navigate('/teacher/dashboard');
     } catch (err) {
-      setError(err.response?.data?.detail || 'Login failed. Please check credentials.');
+      setError(err.response?.data?.detail || err.message || 'Login failed. Please check credentials.');
     } finally {
       setLoading(false);
     }
@@ -36,7 +32,7 @@ export const TeacherLoginPage = () => {
     setError('');
     setLoading(true);
     try {
-      await login('faculty@1gmail.com', 'faculty1234');
+      await login('faculty@1gmail.com', 'faculty1234', 'teacher');
       navigate('/teacher/dashboard');
     } catch (err) {
       setError('Could not connect to faculty profile.');

@@ -37,22 +37,19 @@ export const LoginPage = () => {
     try {
       soundFx.playDecision();
       if (isRegistering) {
-        const newUser = await register(name || 'Eco Student', email, password, 'student', ['Waste Management', 'Water Conservation']);
+        await register(name || 'Eco Student', email, password, 'student', ['Waste Management', 'Water Conservation']);
         soundFx.playSuccess();
         navigate('/onboarding');
       } else {
-        const loggedInUser = await login(email, password);
+        await login(email, password, 'student');
         soundFx.playSuccess();
-        if (loggedInUser.role === 'teacher') {
-          navigate('/teacher/dashboard');
-        } else {
-          navigate('/dashboard');
-        }
+        navigate('/student/dashboard');
       }
     } catch (err) {
       console.error('Login/Register error:', err);
       setError(
         err.response?.data?.detail ||
+          err.message ||
           (isRegistering
             ? 'Account registration failed. Please try a different email.'
             : 'Invalid credentials. Please verify your student email and password.')
@@ -71,9 +68,9 @@ export const LoginPage = () => {
     setLoading(true);
     try {
       soundFx.playDecision();
-      await login('student@1gmail.com', '12345678');
+      await login('student@1gmail.com', '12345678', 'student');
       soundFx.playSuccess();
-      navigate('/dashboard');
+      navigate('/student/dashboard');
     } catch (err) {
       console.error('Demo student login error:', err);
       setError('Could not connect to demo student profile.');
@@ -98,39 +95,20 @@ export const LoginPage = () => {
           </p>
         </div>
 
-        {/* Tab Switcher: Direct Student Login vs Google SSO */}
+        {/* Portal Switcher Tab: Student vs Faculty */}
         <div className="flex items-center p-1 bg-white border border-[#DCE9E1] rounded-2xl shadow-2xs">
-          <button
-            type="button"
-            onClick={() => {
-              soundFx.playTap();
-              setAuthMode('credentials');
-            }}
-            className={`flex-1 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
-              authMode === 'credentials'
-                ? 'bg-[#16A34A] text-white shadow-xs'
-                : 'text-[#527064] hover:text-[#16352A]'
-            }`}
-          >
+          <div className="flex-1 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 bg-[#16A34A] text-white shadow-xs">
             <GraduationCap className="w-3.5 h-3.5" />
-            Student Account
-          </button>
+            Student Portal
+          </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              soundFx.playTap();
-              setAuthMode('google');
-            }}
-            className={`flex-1 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition ${
-              authMode === 'google'
-                ? 'bg-[#16A34A] text-white shadow-xs'
-                : 'text-[#527064] hover:text-[#16352A]'
-            }`}
+          <Link
+            to="/teacher/login"
+            className="flex-1 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 text-indigo-700 bg-indigo-50/70 hover:bg-indigo-100 transition"
           >
-            <Globe className="w-3.5 h-3.5" />
-            Google / SSO
-          </button>
+            <Globe className="w-3.5 h-3.5 text-indigo-600" />
+            Faculty / Teacher Portal →
+          </Link>
         </div>
 
         {/* Main Panel */}

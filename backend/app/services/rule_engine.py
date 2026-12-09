@@ -14,9 +14,10 @@ class RuleEngine:
         strong topics (>75%), and consistency status.
         """
         knowledge = twin.knowledge_json or {}
-        weak = [t for t, sc in knowledge.items() if sc < 50.0]
-        intermediate = [t for t, sc in knowledge.items() if 50.0 <= sc <= 75.0]
-        strong = [t for t, sc in knowledge.items() if sc > 75.0]
+        # Sort ascending by proficiency score so weakest topic is prioritized first
+        weak = sorted([t for t, sc in knowledge.items() if sc < 50.0], key=lambda t: knowledge.get(t, 0.0))
+        intermediate = sorted([t for t, sc in knowledge.items() if 50.0 <= sc <= 75.0], key=lambda t: knowledge.get(t, 0.0))
+        strong = sorted([t for t, sc in knowledge.items() if sc > 75.0], key=lambda t: knowledge.get(t, 0.0))
         
         # Check consistency dropping
         is_consistency_dropping = (twin.consistency_score or 50.0) < 40.0

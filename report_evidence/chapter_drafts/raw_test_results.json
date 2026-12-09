@@ -1,0 +1,162 @@
+[
+  {
+    "id": "TC-01",
+    "scenario": "Platform Health & Liveness Probe",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned dict",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/health responded with HTTP 200"
+  },
+  {
+    "id": "TC-02",
+    "scenario": "Student JWT Authentication (JSON Login)",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned dict",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/auth/login responded with HTTP 200"
+  },
+  {
+    "id": "TC-03",
+    "scenario": "Teacher JWT Authentication (JSON Login)",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned dict",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/auth/login responded with HTTP 200"
+  },
+  {
+    "id": "TC-04",
+    "scenario": "Retrieve Authenticated Student Profile (/auth/me)",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned dict",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/auth/me responded with HTTP 200"
+  },
+  {
+    "id": "TC-05",
+    "scenario": "Retrieve Student Digital Twin Metrics & Scores",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned dict",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/twin/me responded with HTTP 200"
+  },
+  {
+    "id": "TC-06",
+    "scenario": "Get Personalized AI Study Recommendation",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned dict",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/twin/recommendation responded with HTTP 200"
+  },
+  {
+    "id": "TC-07",
+    "scenario": "List 5 Environmental Topics",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned 5",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/topics responded with HTTP 200"
+  },
+  {
+    "id": "TC-08",
+    "scenario": "List Environmental Learning Modules",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned 10",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/modules responded with HTTP 200"
+  },
+  {
+    "id": "TC-09",
+    "scenario": "Universal Scenario Game 5-Dilemma Round",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned dict",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/games/round?topic_id=1 responded with HTTP 200"
+  },
+  {
+    "id": "TC-10",
+    "scenario": "AI Dynamic Quiz Generation (5 MCQs)",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned 5",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/quiz/generate responded with HTTP 200"
+  },
+  {
+    "id": "TC-11",
+    "scenario": "Retrieve Active Environmental Challenges",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned 5",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/challenges/active responded with HTTP 200"
+  },
+  {
+    "id": "TC-12",
+    "scenario": "Retrieve Badges & Achievement Status",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned 8",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/badges/me responded with HTTP 200"
+  },
+  {
+    "id": "TC-13",
+    "scenario": "Retrieve Global Student Leaderboard",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned 6",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/leaderboard responded with HTTP 200"
+  },
+  {
+    "id": "TC-14",
+    "scenario": "Retrieve Personal Real-World Activity Submissions",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned 3",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/activities/me responded with HTTP 200"
+  },
+  {
+    "id": "TC-15",
+    "scenario": "AI Eco Mentor Pedagogical Interaction",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned dict",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/mentor/chat responded with HTTP 200"
+  },
+  {
+    "id": "TC-16",
+    "scenario": "Teacher Analytics & Class Overview",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned dict",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/teacher/dashboard responded with HTTP 200"
+  },
+  {
+    "id": "TC-17",
+    "scenario": "Teacher Pending Activity Verification List",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned 2",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/teacher/activities responded with HTTP 200"
+  },
+  {
+    "id": "TC-18",
+    "scenario": "Teacher Pending Student Approvals List",
+    "expected": "HTTP 200 / Valid payload",
+    "actual": "HTTP 200 - Returned 2",
+    "status": "PASS",
+    "evidence": "Endpoint http://127.0.0.1:8000/api/v1/teacher/pending-students responded with HTTP 200"
+  },
+  {
+    "id": "TC-19",
+    "scenario": "RBAC Protection: Student Accessing Teacher Endpoint",
+    "expected": "HTTP 403 Forbidden",
+    "actual": "HTTP 403 Forbidden",
+    "status": "PASS",
+    "evidence": "Enforced role_checker exception"
+  },
+  {
+    "id": "TC-20",
+    "scenario": "Security: Unauthenticated Call to Protected Route",
+    "expected": "HTTP 401 Unauthorized",
+    "actual": "HTTP 401 Unauthorized",
+    "status": "PASS",
+    "evidence": "Enforced oauth2_scheme exception"
+  }
+]

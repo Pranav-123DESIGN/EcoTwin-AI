@@ -36,7 +36,7 @@ export const OnboardingPage = () => {
     try {
       await twinApi.updateInterests(selectedInterests);
       await refreshTwin();
-      navigate('/dashboard');
+      navigate('/student/dashboard');
     } catch (err) {
       setError(err.response?.data?.detail || 'Failed to update interests. Please try again.');
     } finally {

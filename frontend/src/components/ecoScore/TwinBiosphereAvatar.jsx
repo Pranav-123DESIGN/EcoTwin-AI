@@ -1,12 +1,16 @@
 import React from 'react';
 import { Sparkles, Shield, Heart, Zap } from 'lucide-react';
 
-export const TwinBiosphereAvatar = ({ level = 1, ecoScore = 50, name = 'Student' }) => {
-  const cleanScore = Math.min(100, Math.max(0, Math.round(ecoScore)));
+export const TwinBiosphereAvatar = ({ level = 1, ecoScore, score, points = 0, name = 'Student', showDetails = false }) => {
+  const currentScore = score !== undefined ? score : (ecoScore !== undefined ? ecoScore : 50);
+  const numericScore = Number(currentScore) || 0;
+  const formattedScore = numericScore.toFixed(1).replace(/\.0$/, '');
 
   const stages = [
     {
       level: 1,
+      minVitality: 0,
+      maxVitality: 30,
       title: 'Eco Sprout',
       desc: 'Fresh seedling awakening in nutrient-rich organic soil.',
       primaryColor: '#16A34A',
@@ -14,6 +18,17 @@ export const TwinBiosphereAvatar = ({ level = 1, ecoScore = 50, name = 'Student'
     },
     {
       level: 2,
+      minVitality: 31,
+      maxVitality: 50,
+      title: 'Sapling',
+      desc: 'Developing root system and initial organic leaves.',
+      primaryColor: '#059669',
+      badgeBg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    },
+    {
+      level: 2,
+      minVitality: 51,
+      maxVitality: 70,
       title: 'Growing Sapling',
       desc: 'Developing resilient root system and young canopy.',
       primaryColor: '#0D9488',
@@ -21,28 +36,28 @@ export const TwinBiosphereAvatar = ({ level = 1, ecoScore = 50, name = 'Student'
     },
     {
       level: 3,
-      title: 'Thriving Grove',
+      minVitality: 71,
+      maxVitality: 85,
+      title: 'Eco Guardian',
       desc: 'Lush canopy harboring diverse native biodiversity.',
       primaryColor: '#0284C7',
       badgeBg: 'bg-sky-50 text-sky-800 border-sky-200',
     },
     {
       level: 4,
-      title: 'Biome Guardian',
-      desc: 'Deep ecological anchor actively sequestering atmospheric carbon.',
+      minVitality: 86,
+      maxVitality: 100,
+      title: 'Eco Champion',
+      desc: 'Deep ecological anchor actively sustaining balanced life.',
       primaryColor: '#7C3AED',
       badgeBg: 'bg-purple-50 text-purple-800 border-purple-200',
     },
-    {
-      level: 5,
-      title: 'Planetary Biosphere',
-      desc: 'Harmonious closed-loop biosphere sustaining balanced life.',
-      primaryColor: '#D97706',
-      badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
-    },
   ];
 
-  const currentStage = stages.find((s) => s.level === level) || stages[0];
+  // Stage derived deterministically from level and vitality
+  const currentStage = stages.find(
+    (s) => numericScore >= s.minVitality && numericScore <= s.maxVitality
+  ) || stages.find((s) => s.level === level) || stages[2];
 
   return (
     <div className="card-base p-6 flex flex-col items-center justify-between text-center relative overflow-hidden group bg-white border border-[#DCE9E1] rounded-2xl shadow-sm">
@@ -58,7 +73,7 @@ export const TwinBiosphereAvatar = ({ level = 1, ecoScore = 50, name = 'Student'
         </span>
         <span className="flex items-center gap-1 text-emerald-700 font-semibold text-[11px] bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
           <Heart className="w-3 h-3 fill-emerald-500 text-emerald-600" />
-          Vitality: {cleanScore}%
+          Vitality: {formattedScore}%
         </span>
       </div>
 

@@ -51,6 +51,11 @@ class DigitalTwinOut(BaseModel):
     strong_topics: List[str] = []
     points: int = 0
     level: int = 1
+    k_score: Optional[float] = 0.0
+    g_score: Optional[float] = 0.0
+    c_score: Optional[float] = 0.0
+    r_score: Optional[float] = 0.0
+    s_score: Optional[float] = 0.0
     last_active_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
     
@@ -65,8 +70,8 @@ class RecommendationOut(BaseModel):
     recommended_action: str
     reason_text: str
     target_id: Optional[int] = None
-    created_at: datetime
-    acted_on: bool
+    created_at: Optional[datetime] = None
+    acted_on: bool = False
     
     class Config:
         from_attributes = True

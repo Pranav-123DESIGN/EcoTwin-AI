@@ -66,25 +66,38 @@ export const LearningModulesPage = () => {
   };
 
   const handleCompleteModule = async (moduleId) => {
+    if (!moduleId || completing) return;
     setCompleting(true);
     try {
-      await modulesApi.completeModule(moduleId, { post_test_score: 95.0 });
+      const res = await modulesApi.completeModule(moduleId, { post_test_score: 95.0 });
+      const pointsEarned = res.data?.points_earned ?? 0;
+
       soundFx.playSuccess();
       confetti({
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 }
       });
-      toast.points(10, `Completed "${activeModule?.title || 'Lesson'}" & updated Knowledge score!`);
+
+      if (pointsEarned > 0) {
+        toast.points(pointsEarned, `Completed "${activeModule?.title || 'Lesson'}" & updated Knowledge score!`);
+      } else {
+        toast.success('Lesson Reviewed', `"${activeModule?.title || 'Lesson'}" marked completed. (Points already earned)`);
+      }
+
       setModules((prev) =>
         prev.map((m) => (m.id === moduleId ? { ...m, completed: true } : m))
       );
       if (activeModule?.id === moduleId) {
         setActiveModule((prev) => ({ ...prev, completed: true }));
       }
+      
+      // Immediately refresh digital twin telemetry to synchronize points & knowledge scores
       await refreshTwin();
     } catch (err) {
       console.error('Failed to mark lesson complete:', err);
+      const errMsg = err.response?.data?.detail || 'Failed to complete lesson. Please try again.';
+      toast.error('Completion Error', errMsg);
     } finally {
       setCompleting(false);
     }

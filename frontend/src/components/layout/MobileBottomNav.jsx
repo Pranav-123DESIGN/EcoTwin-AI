@@ -16,7 +16,7 @@ export const MobileBottomNav = () => {
   if (!user) return null;
 
   const studentLinks = [
-    { to: '/dashboard', label: 'Twin', icon: LayoutDashboard },
+    { to: '/student/dashboard', label: 'Twin', icon: LayoutDashboard },
     { to: '/learn', label: 'Learn', icon: BookOpen },
     { to: '/games', label: 'Games', icon: Gamepad2 },
     { to: '/quiz', label: 'Quiz', icon: HelpCircle },

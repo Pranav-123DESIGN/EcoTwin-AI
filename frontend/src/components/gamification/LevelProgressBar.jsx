@@ -19,7 +19,11 @@ export const LevelProgressBar = ({ points = 0, level = 1 }) => {
   if (nextLevelInfo) {
     const range = nextLevelInfo.min - currentLevelInfo.min;
     const gained = points - currentLevelInfo.min;
-    progress = Math.min(100, Math.max(0, Math.round((gained / range) * 100)));
+    // Do not show 100% until actual threshold is reached
+    const rawProgress = (gained / range) * 100;
+    progress = points >= nextLevelInfo.min 
+      ? 100 
+      : Math.min(99, Math.max(0, Math.floor(rawProgress)));
     pointsNeeded = Math.max(0, nextLevelInfo.min - points);
   }
 
@@ -39,7 +43,9 @@ export const LevelProgressBar = ({ points = 0, level = 1 }) => {
               <h3 className="text-sm font-bold text-[#16352A] font-heading">{currentLevelInfo.name}</h3>
             </div>
             <p className="text-xs text-[#527064] mt-0.5">
-              {nextLevelInfo ? `${pointsNeeded} points until Level ${level + 1} (${nextLevelInfo.name})` : 'Maximum level achieved!'}
+              {nextLevelInfo 
+                ? `${pointsNeeded} ${pointsNeeded === 1 ? 'point' : 'points'} until Level ${level + 1} (${nextLevelInfo.name})` 
+                : 'Maximum level achieved!'}
             </p>
           </div>
         </div>

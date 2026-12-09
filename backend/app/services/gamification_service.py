@@ -101,7 +101,9 @@ class GamificationService:
                             QuizAttempt.topic_id == topic.id
                         ).first() is not None
                         
-                        if has_lesson and has_quiz:
+                        # Check if topic mastery >= 75% OR completed at least 1 lesson and 1 quiz
+                        topic_mastery = (twin.knowledge_json or {}).get(t_name, 0.0) if twin else 0.0
+                        if topic_mastery >= 75.0 or (has_lesson and has_quiz):
                             is_earned = True
                             
             if is_earned:

@@ -32,7 +32,13 @@ def chat_with_mentor(
             comp_count = db.query(LessonCompletion).filter(
                 LessonCompletion.student_id == current_user.id
             ).count()
-            recent_summary = f"Student has completed {comp_count} lessons, current Eco Impact Score: {twin.eco_impact_score}/100."
+            knowledge_str = ", ".join([f"{k}: {v}%" for k, v in (twin.knowledge_json or {}).items()])
+            recent_summary = (
+                f"Student Level: {twin.level}, Total Points: {twin.points} pts, "
+                f"Authoritative Eco Impact Score: {twin.eco_impact_score}/100, "
+                f"Completed Lessons: {comp_count}, "
+                f"Domain Mastery: [{knowledge_str}]."
+            )
             
     response_text = gemini_service.chat_mentor(
         req.message,

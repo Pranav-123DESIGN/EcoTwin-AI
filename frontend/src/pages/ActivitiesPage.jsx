@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import client from '../api/client';
 import { activitiesApi, modulesApi } from '../api/api';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -292,7 +293,7 @@ export const ActivitiesPage = () => {
                     {act.proof_url && (
                       <div className="pt-1">
                         <a
-                          href={`http://192.168.29.30:8000${act.proof_url}`}
+                          href={act.proof_url.startsWith('http') ? act.proof_url : `${client.defaults.baseURL.replace(/\/api\/v1\/?$/, '')}${act.proof_url}`}
                           target="_blank"
                           rel="noreferrer"
                           className="text-[11px] text-[#059669] hover:underline flex items-center gap-1 font-semibold"

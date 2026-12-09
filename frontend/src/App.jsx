@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
+import { getStoredAuth, isAuthRoutePath } from './api/client';
 import { ToastProvider } from './context/ToastContext';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
@@ -27,9 +28,46 @@ import { StudentDetailPage } from './pages/teacher/StudentDetailPage';
 import { TeacherLoginPage } from './pages/teacher/TeacherLoginPage';
 import { TeacherRegisterPage } from './pages/teacher/TeacherRegisterPage';
 
+const UnknownRouteFallback = ({ isAuthenticated, user }) => {
+  const homePath =
+    isAuthenticated && user?.role === 'teacher'
+      ? '/teacher/dashboard'
+      : isAuthenticated && user?.role === 'student'
+      ? '/student/dashboard'
+      : '/login';
+
+  const homeLabel =
+    isAuthenticated && user?.role === 'teacher'
+      ? 'Return to Teacher Dashboard'
+      : isAuthenticated && user?.role === 'student'
+      ? 'Return to Student Dashboard'
+      : 'Go to Student Login';
+
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-white rounded-3xl p-8 border border-[#DCE9E1] shadow-xs text-center space-y-4">
+        <span className="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-[#F5F9F6] text-[#527064] border border-[#DCE9E1]">
+          404 • Route Not Found
+        </span>
+        <h1 className="text-xl font-bold font-heading text-[#16352A]">Page Not Found</h1>
+        <p className="text-xs text-[#527064]">
+          The URL you requested does not match any Student or Faculty route.
+        </p>
+        <Link
+          to={homePath}
+          className="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold transition shadow-xs"
+        >
+          {homeLabel}
+        </Link>
+      </div>
+    </div>
+  );
+};
+
 export const App = () => {
   const { user, digitalTwin, isAuthenticated, loading } = useAuth();
   const [isSimulatorOpen, setIsSimulatorOpen] = useState(false);
+  const location = useLocation();
 
   if (loading) {
     return (
@@ -39,30 +77,33 @@ export const App = () => {
     );
   }
 
+  const isAuthPage = isAuthRoutePath(location.pathname);
+  const hasStudentSession = isAuthenticated && user?.role === 'student' && !!getStoredAuth('student');
+  const hasTeacherSession = isAuthenticated && user?.role === 'teacher' && !!getStoredAuth('teacher');
+
+  const showAppNavigation = isAuthenticated && !isAuthPage;
+
   return (
     <ToastProvider>
       <div className="min-h-screen flex flex-col bg-[#F5F9F6] text-[#16352A] selection:bg-emerald-600 selection:text-white">
         <Navbar onOpenSimulator={() => setIsSimulatorOpen(true)} />
 
         <div className="flex-1 flex max-w-7xl w-full mx-auto">
+          {showAppNavigation && <Sidebar />}
 
-          {isAuthenticated && <Sidebar />}
-
-          <main className={`flex-1 p-4 sm:p-6 lg:p-8 ${isAuthenticated ? 'overflow-y-auto' : ''}`}>
+          <main className={`flex-1 p-4 sm:p-6 lg:p-8 ${showAppNavigation ? 'overflow-y-auto' : ''}`}>
             <Routes>
               {/* Root Route Redirect */}
               <Route
                 path="/"
                 element={
-                  isAuthenticated ? (
-                    user?.role === 'teacher' ? (
-                      <Navigate to="/teacher/dashboard" replace />
+                  hasTeacherSession ? (
+                    <Navigate to="/teacher/dashboard" replace />
+                  ) : hasStudentSession ? (
+                    digitalTwin?.interests?.length === 0 ? (
+                      <Navigate to="/onboarding" replace />
                     ) : (
-                      digitalTwin?.interests?.length === 0 ? (
-                        <Navigate to="/onboarding" replace />
-                      ) : (
-                        <Navigate to="/dashboard" replace />
-                      )
+                      <Navigate to="/student/dashboard" replace />
                     )
                   ) : (
                     <Navigate to="/login" replace />
@@ -70,22 +111,28 @@ export const App = () => {
                 }
               />
 
-              {/* Public Auth Routes */}
+              {/* Independent Student Auth Route */}
               <Route
                 path="/login"
                 element={
-                  isAuthenticated ? (
-                    <Navigate to={user?.role === 'teacher' ? '/teacher/dashboard' : (digitalTwin?.interests?.length === 0 ? '/onboarding' : '/dashboard')} replace />
+                  hasStudentSession ? (
+                    digitalTwin?.interests?.length === 0 ? (
+                      <Navigate to="/onboarding" replace />
+                    ) : (
+                      <Navigate to="/student/dashboard" replace />
+                    )
                   ) : (
                     <LoginPage />
                   )
                 }
               />
+
+              {/* Independent Teacher Auth Routes */}
               <Route
                 path="/teacher/login"
                 element={
-                  isAuthenticated ? (
-                    <Navigate to={user?.role === 'teacher' ? '/teacher/dashboard' : '/dashboard'} replace />
+                  hasTeacherSession ? (
+                    <Navigate to="/teacher/dashboard" replace />
                   ) : (
                     <TeacherLoginPage />
                   )
@@ -94,31 +141,31 @@ export const App = () => {
               <Route
                 path="/teacher/register"
                 element={
-                  isAuthenticated ? (
-                    <Navigate to={user?.role === 'teacher' ? '/teacher/dashboard' : '/dashboard'} replace />
+                  hasTeacherSession ? (
+                    <Navigate to="/teacher/dashboard" replace />
                   ) : (
                     <TeacherRegisterPage />
                   )
                 }
               />
+
+              {/* Student Onboarding */}
               <Route
                 path="/onboarding"
                 element={
-                  isAuthenticated && user?.role === 'student' ? (
-                    digitalTwin?.interests?.length > 0 ? (
-                      <Navigate to="/dashboard" replace />
+                  <ProtectedRoute allowedRole="student">
+                    {digitalTwin?.interests?.length > 0 ? (
+                      <Navigate to="/student/dashboard" replace />
                     ) : (
                       <OnboardingPage />
-                    )
-                  ) : (
-                    <Navigate to="/login" replace />
-                  )
+                    )}
+                  </ProtectedRoute>
                 }
               />
 
               {/* Student Protected Routes */}
               <Route
-                path="/dashboard"
+                path="/student/dashboard"
                 element={
                   <ProtectedRoute allowedRole="student">
                     <DashboardPage />
@@ -126,7 +173,23 @@ export const App = () => {
                 }
               />
               <Route
+                path="/dashboard"
+                element={
+                  <ProtectedRoute allowedRole="student">
+                    <Navigate to="/student/dashboard" replace />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
                 path="/learn"
+                element={
+                  <ProtectedRoute allowedRole="student">
+                    <LearningModulesPage />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/modules"
                 element={
                   <ProtectedRoute allowedRole="student">
                     <LearningModulesPage />
@@ -216,14 +279,17 @@ export const App = () => {
                 }
               />
 
-              {/* Fallback */}
-              <Route path="*" element={<Navigate to="/" replace />} />
+              {/* Role-safe Unknown Route Fallback */}
+              <Route
+                path="*"
+                element={<UnknownRouteFallback isAuthenticated={isAuthenticated} user={user} />}
+              />
             </Routes>
           </main>
         </div>
 
         {/* Global Floating AI Eco Mentor Drawer */}
-        <FloatingMentorDrawer />
+        {showAppNavigation && <FloatingMentorDrawer />}
 
         {/* Global What-If Simulator Modal */}
         <EcoSimulatorModal
@@ -233,7 +299,7 @@ export const App = () => {
         />
 
         {/* Mobile Bottom App Navigation */}
-        <MobileBottomNav />
+        {showAppNavigation && <MobileBottomNav />}
       </div>
     </ToastProvider>
   );

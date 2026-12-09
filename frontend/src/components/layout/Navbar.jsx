@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { isAuthRoutePath } from '../../api/client';
 import { soundFx } from '../../utils/audioFx';
 import {
   Leaf,
@@ -16,12 +17,29 @@ import {
 export const Navbar = ({ onOpenSimulator }) => {
   const { user, digitalTwin, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [isMuted, setIsMuted] = useState(soundFx.isMuted());
+
+  const isAuthPage = isAuthRoutePath(location.pathname);
+  const activeUser = isAuthPage ? null : user;
+  const brandDestination =
+    activeUser?.role === 'teacher'
+      ? '/teacher/dashboard'
+      : activeUser?.role === 'student'
+      ? '/student/dashboard'
+      : location.pathname.startsWith('/teacher')
+      ? '/teacher/login'
+      : '/login';
 
   const handleLogout = () => {
     soundFx.playTap();
-    logout();
-    navigate('/login');
+    const currentRole = user?.role;
+    logout(currentRole);
+    if (currentRole === 'teacher') {
+      navigate('/teacher/login', { replace: true });
+    } else {
+      navigate('/login', { replace: true });
+    }
   };
 
   const handleToggleSound = () => {
@@ -34,7 +52,7 @@ export const Navbar = ({ onOpenSimulator }) => {
     <header className="sticky top-0 z-40 w-full border-b border-[#DCE9E1] bg-white/95 backdrop-blur-md shadow-[0_2px_12px_rgba(22,53,42,0.03)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-3 group">
+        <Link to={brandDestination} className="flex items-center gap-3 group">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 p-0.5 shadow-sm shadow-emerald-600/20 group-hover:scale-105 transition-transform">
             <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center">
               <Leaf className="w-5 h-5 text-emerald-600" />
@@ -51,9 +69,9 @@ export const Navbar = ({ onOpenSimulator }) => {
         </Link>
 
         {/* User Status Bar */}
-        {user ? (
+        {activeUser ? (
           <div className="flex items-center gap-2 sm:gap-3">
-            {user.role === 'student' && digitalTwin && (
+            {activeUser.role === 'student' && digitalTwin && (
               <>
                 {/* Level Badge */}
                 <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold shadow-xs">
@@ -75,14 +93,14 @@ export const Navbar = ({ onOpenSimulator }) => {
                     title="Launch What-If Score Simulator"
                   >
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                    <span>Eco Impact: {digitalTwin.eco_impact_score}/100</span>
+                    <span>Eco Impact: {Number(digitalTwin.eco_impact_score || 0).toFixed(1).replace(/\.0$/, '')}/100</span>
                     <Sliders className="w-3 h-3 text-teal-600 ml-0.5 opacity-60 group-hover:opacity-100 transition-opacity" />
                   </button>
                 )}
               </>
             )}
 
-            {user.role === 'teacher' && (
+            {activeUser.role === 'teacher' && (
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold shadow-xs">
                 <ShieldCheck className="w-3.5 h-3.5 text-indigo-600" />
                 <span>Instructor Console</span>
@@ -101,8 +119,8 @@ export const Navbar = ({ onOpenSimulator }) => {
             {/* Profile Info & Logout */}
             <div className="flex items-center gap-2 sm:gap-3 pl-2 sm:pl-3 border-l border-[#DCE9E1]">
               <div className="text-right hidden md:block">
-                <p className="text-xs font-semibold text-[#16352A]">{user.name}</p>
-                <p className="text-[10px] text-[#7A998B] capitalize">{user.role}</p>
+                <p className="text-xs font-semibold text-[#16352A]">{activeUser.name}</p>
+                <p className="text-[10px] text-[#7A998B] capitalize">{activeUser.role}</p>
               </div>
 
               <button
